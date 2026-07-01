@@ -1,0 +1,14 @@
+# Local server output — never commit user photos or processed files
+output/
+uploads/
+
+# macOS
+.DS_Store
+.AppleDouble
+
+# Logs
+*.log
+
+# Editor
+.vscode/
+.idea/

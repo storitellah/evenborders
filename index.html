@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EvenBorders by Storitellah</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0f1012;--s1:#171a1d;--s2:#1e2125;--s3:#262b30;--s4:#2e3540;
+  --bd:#323840;--bd2:#404850;
+  --ac:#c8a96e;--achi:#e0c488;--aclo:rgba(200,169,110,.13);
+  --tx:#e6e8ea;--tx2:#8a939e;--tx3:#4e5660;
+  --gr:#4caf7d;--rd:#e05c5c;--yw:#e8a84c;
+  --r:7px;--r2:11px;--sh:0 4px 24px rgba(0,0,0,.5)
+}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:1.5}
+a{color:var(--ac);text-decoration:none}a:hover{color:var(--achi);text-decoration:underline}
+button{cursor:pointer;font:inherit}input,select,textarea{font:inherit;color:var(--tx)}
+::-webkit-scrollbar{width:4px;height:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--bd);border-radius:2px}
+
+/* ── Header ── */
+#hdr{height:52px;background:var(--s1);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:0 20px;flex-shrink:0;z-index:200}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-name{font-size:16px;font-weight:700;letter-spacing:-.3px;color:var(--tx)}
+.logo-name em{color:var(--ac);font-style:normal}
+.logo-pill{background:var(--ac);color:#1a1100;font-size:9px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:2px 8px;border-radius:20px}
+.hdr-r{display:flex;align-items:center;gap:7px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:3px}
+
+/* ── Layout ── */
+#app{display:grid;grid-template-columns:300px 1fr 282px;height:calc(100vh - 52px);overflow:hidden}
+.panel{overflow-y:auto;overflow-x:hidden}
+#pL{background:var(--s1);border-right:1px solid var(--bd)}
+#pM{background:var(--bg);display:flex;flex-direction:column}
+#pR{background:var(--s1);border-left:1px solid var(--bd)}
+
+/* ── Section ── */
+.sec{border-bottom:1px solid var(--bd);padding:13px 15px}
+.sec:last-child{border-bottom:none}
+.sec-t{font-size:10px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--tx3);margin-bottom:11px;display:flex;align-items:center;justify-content:space-between}
+
+/* ── Buttons ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:6px 13px;border-radius:var(--r);border:none;font-size:12px;font-weight:500;transition:background .13s,opacity .13s;white-space:nowrap;user-select:none}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.bp{background:var(--ac);color:#1a1100}.bp:hover:not(:disabled){background:var(--achi)}
+.bs{background:var(--gr);color:#001a0a}.bs:hover:not(:disabled){filter:brightness(1.1)}
+.bg{background:transparent;color:var(--tx2);border:1px solid var(--bd)}.bg:hover:not(:disabled){color:var(--tx);border-color:var(--bd2)}
+.bm{background:var(--s3);color:var(--tx2);border:1px solid var(--bd)}.bm:hover:not(:disabled){background:var(--s4);color:var(--tx)}
+.bd2c{background:rgba(224,92,92,.12);color:var(--rd);border:1px solid rgba(224,92,92,.3)}.bd2c:hover:not(:disabled){background:rgba(224,92,92,.22)}
+.btn-sm{padding:4px 10px;font-size:11px}.btn-f{width:100%}
+.brow{display:flex;gap:6px;flex-wrap:wrap}
+
+/* ── Form ── */
+.fc{margin-bottom:9px}.fc:last-child{margin-bottom:0}
+.fc label{display:block;font-size:11px;color:var(--tx2);margin-bottom:3px}
+.fc input[type=text],.fc input[type=number],.fc select,.fc textarea{width:100%;background:var(--s3);border:1px solid var(--bd);border-radius:var(--r);padding:6px 9px;outline:none;transition:border-color .13s}
+.fc input:focus,.fc select:focus,.fc textarea:focus{border-color:var(--ac)}
+.fc input[type=color]{width:34px;height:34px;border-radius:var(--r);border:2px solid var(--bd);padding:2px;background:var(--s3);cursor:pointer}
+.fc input[type=range]{width:100%;accent-color:var(--ac);margin:3px 0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.hint{font-size:10px;color:var(--tx3);margin-top:3px}
+
+/* ── Toggle switch ── */
+.sw{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sw>span{font-size:12px;color:var(--tx);flex:1}
+.swt{position:relative;width:34px;height:18px;flex-shrink:0}
+.swt input{opacity:0;width:0;height:0;position:absolute}
+.swk{position:absolute;inset:0;background:var(--s4);border:1px solid var(--bd);border-radius:18px;cursor:pointer;transition:background .15s}
+.swk::after{content:'';position:absolute;width:12px;height:12px;background:var(--tx3);border-radius:50%;top:2px;left:2px;transition:transform .15s,background .15s}
+.swt input:checked+.swk{background:var(--ac);border-color:var(--ac)}
+.swt input:checked+.swk::after{transform:translateX(16px);background:#1a1100}
+
+/* ── Drop zone ── */
+#dz{border:2px dashed var(--bd);border-radius:var(--r2);padding:26px 14px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s;background:var(--s2);position:relative;user-select:none}
+#dz.over{border-color:var(--ac);background:var(--aclo)}
+#dz input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.dz-ico{font-size:28px;margin-bottom:7px}.dz-ttl{font-weight:600;font-size:13px;margin-bottom:3px}
+.dz-sub{font-size:11px;color:var(--tx2)}.dz-fmt{font-size:10px;color:var(--tx3);margin-top:5px}
+
+/* ── Batch list ── */
+#blist{padding:6px 8px}
+.bi{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--r);border:1px solid transparent;cursor:pointer;margin-bottom:3px;transition:background .12s,border-color .12s}
+.bi:hover{background:var(--s2)}.bi.sel{background:var(--aclo);border-color:var(--ac)}
+.bi-th{width:36px;height:36px;border-radius:5px;flex-shrink:0;background:var(--s3);display:flex;align-items:center;justify-content:center;font-size:16px;overflow:hidden}
+.bi-th img{width:100%;height:100%;object-fit:cover;display:block;border-radius:5px}
+.bi-inf{flex:1;overflow:hidden}
+.bi-nm{font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bi-dm{font-size:10px;color:var(--tx3)}
+.bi-del{background:none;border:none;color:var(--tx3);font-size:13px;padding:2px 5px;border-radius:4px;opacity:0;transition:opacity .12s}
+.bi:hover .bi-del{opacity:1}.bi-del:hover{color:var(--rd)}
+.bi-ovr{font-size:9px;padding:1px 5px;border-radius:10px;background:var(--aclo);color:var(--ac);margin-left:2px;white-space:nowrap}
+
+/* ── Mode buttons ── */
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.mb{background:var(--s2);border:1px solid var(--bd);border-radius:var(--r);padding:8px 4px;text-align:center;cursor:pointer;transition:all .13s}
+.mb .mi{font-size:18px}.mb .ml{font-size:10px;color:var(--tx2);margin-top:3px}
+.mb:hover{border-color:var(--bd2);background:var(--s3)}
+.mb.active{border-color:var(--ac);background:var(--aclo)}.mb.active .ml{color:var(--ac)}
+
+/* ── Swatches ── */
+.swatches{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.sw2{width:26px;height:26px;border-radius:5px;cursor:pointer;border:2px solid transparent;transition:transform .12s,border-color .12s;flex-shrink:0}
+.sw2:hover{transform:scale(1.12)}.sw2.active{border-color:var(--ac)}
+
+/* ── Range row ── */
+.rr{display:flex;align-items:center;gap:7px}
+.rr input[type=range]{flex:1}
+.rv{background:var(--s3);border:1px solid var(--bd);border-radius:5px;padding:2px 7px;font-size:11px;min-width:44px;text-align:center}
+
+/* ── Chips ── */
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{background:var(--s3);border:1px solid var(--bd);border-radius:20px;padding:3px 10px;font-size:11px;cursor:pointer;color:var(--tx2);transition:all .12s;white-space:nowrap}
+.chip:hover{border-color:var(--bd2);color:var(--tx)}
+.chip.active{background:var(--aclo);border-color:var(--ac);color:var(--ac)}
+
+/* ── Thumb strip ── */
+#tstrip{background:var(--s1);border-top:1px solid var(--bd);display:flex;gap:5px;padding:7px 10px;overflow-x:auto;flex-shrink:0;min-height:64px;align-items:center}
+.tn{width:48px;height:48px;border-radius:var(--r);border:2px solid transparent;cursor:pointer;flex-shrink:0;overflow:hidden;position:relative;transition:border-color .12s;background:var(--s3)}
+.tn img{width:100%;height:100%;object-fit:cover;display:block}
+.tn .np{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:16px}
+.tn:hover{border-color:var(--bd2)}.tn.sel{border-color:var(--ac)}
+
+/* ── Compare bar ── */
+#cbar{background:var(--s1);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:6px 14px;flex-shrink:0;gap:8px}
+.seg{display:flex;background:var(--s3);border-radius:var(--r);overflow:hidden}
+.seg button{background:none;border:none;color:var(--tx2);padding:5px 11px;font-size:11px;font-weight:500;transition:all .12s}
+.seg button.active{background:var(--ac);color:#1a1100}
+.ics{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.ic{background:var(--s3);border:1px solid var(--bd);border-radius:20px;padding:2px 9px;font-size:11px;color:var(--tx2)}
+.ic.hi{border-color:var(--ac);color:var(--ac)}
+.zr{display:flex;align-items:center;gap:4px}
+#zpct{font-size:11px;color:var(--tx2);min-width:36px;text-align:center}
+
+/* ── Canvas area ── */
+#cw{flex:1;display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden;position:relative}
+#mc{max-width:100%;max-height:100%;border-radius:3px;box-shadow:0 8px 48px rgba(0,0,0,.6);display:none}
+#est{text-align:center;color:var(--tx3)}
+#est .big{font-size:50px;opacity:.18;margin-bottom:12px}
+#est p{font-size:13px}#est small{font-size:11px;margin-top:4px;display:block}
+
+/* ── Export tabs ── */
+#ep{background:var(--s1);border-top:1px solid var(--bd);flex-shrink:0}
+.tabs{display:flex;border-bottom:1px solid var(--bd)}
+.tab{padding:9px 15px;font-size:11px;font-weight:600;letter-spacing:.3px;cursor:pointer;color:var(--tx2);border-bottom:2px solid transparent;transition:all .12s;white-space:nowrap}
+.tab:hover{color:var(--tx)}.tab.active{color:var(--ac);border-bottom-color:var(--ac)}
+.tb{display:none;padding:13px 15px}
+.tb.active{display:grid;grid-template-columns:1fr 215px;gap:13px}
+
+/* ── Export summary ── */
+.ebox{background:var(--s2);border:1px solid var(--bd);border-radius:var(--r);padding:9px 11px;margin-bottom:9px}
+.er{display:flex;justify-content:space-between;font-size:11px;padding:2px 0}
+.er span:first-child{color:var(--tx2)}.er span:last-child{color:var(--tx);font-weight:500}
+
+/* ── Progress ── */
+.prog{height:3px;background:var(--s3);border-radius:2px;overflow:hidden;margin:5px 0}
+.pf{height:100%;background:var(--ac);border-radius:2px;width:0;transition:width .25s}
+
+/* ── Meta table ── */
+.mt{width:100%}.mt td{padding:3px 0;font-size:11px;vertical-align:top}
+.mt td:first-child{color:var(--tx3);width:96px;padding-right:6px}
+.mt td:last-child{color:var(--tx);word-break:break-word}
+
+/* ── Toast ── */
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--s2);border:1px solid var(--bd);color:var(--tx);padding:9px 18px;border-radius:var(--r);font-size:12px;z-index:9999;opacity:0;pointer-events:none;transition:opacity .25s;box-shadow:var(--sh);max-width:380px;text-align:center}
+#toast.show{opacity:1}#toast.ok{border-color:var(--gr);color:var(--gr)}
+#toast.err{border-color:var(--rd);color:var(--rd)}#toast.warn{border-color:var(--yw);color:var(--yw)}
+
+/* ── Misc ── */
+.emp{color:var(--tx3);font-size:11px;font-style:italic;padding:3px 0}
+.sep{height:1px;background:var(--bd);margin:9px 0}
+.badge{display:inline-block;padding:1px 7px;border-radius:20px;font-size:10px;font-weight:600;background:var(--aclo);color:var(--ac)}
+.log{background:var(--s2);border:1px solid var(--bd);border-radius:var(--r);padding:7px 10px;font-size:10px;color:var(--tx2);max-height:68px;overflow-y:auto;margin-top:5px;font-family:monospace}
+
+/* ── Per-image override panel ── */
+#ovrPanel{background:var(--aclo);border:1px solid var(--ac);border-radius:var(--r);padding:9px 11px;margin-bottom:8px;display:none}
+#ovrPanel .ot{font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--ac);margin-bottom:7px;display:flex;align-items:center;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<div id="hdr">
+  <div class="logo">
+    <div class="logo-name">EvenBorders <em>by</em> <a href="https://storitellah.com" target="_blank" rel="noopener">Storitellah</a></div>
+    <span class="logo-pill">LOCAL</span>
+  </div>
+  <div class="hdr-r">
+    <span class="dot"></span>
+    <span style="font-size:11px;color:var(--tx2);margin-right:4px">All local · zero uploads</span>
+    <button class="btn bg btn-sm" onclick="clearAll()">Clear All</button>
+    <button class="btn bg btn-sm" onclick="dlBackup()">⬇ Backup</button>
+    <button class="btn bg btn-sm" onclick="trigRestore()">↩ Restore</button>
+    <input type="file" id="restIn" accept=".json" style="display:none" onchange="restoreBackup(this)">
+  </div>
+</div>
+
+<div id="app">
+
+<!-- ── LEFT PANEL ─────────────────────────────────────────── -->
+<div id="pL" class="panel">
+
+  <div class="sec">
+    <div class="sec-t">Import Photos</div>
+    <div id="dz">
+      <input type="file" id="fi" multiple
+        accept="image/jpeg,image/png,image/webp,image/gif,image/tiff,.heic,.heif,.tif,.tiff"
+        onchange="handleFiles(this.files)" onclick="event.stopPropagation()">
+      <div class="dz-ico">🖼</div>
+      <div class="dz-ttl">Drop photos here</div>
+      <div class="dz-sub">or click to browse</div>
+      <div class="dz-fmt">JPG · PNG · WebP · HEIC · TIFF</div>
+    </div>
+    <div class="brow" style="margin-top:8px">
+      <button class="btn bg btn-sm" style="flex:1" onclick="document.getElementById('fi').click()">+ Add Files</button>
+      <button class="btn bg btn-sm" style="flex:1" onclick="document.getElementById('fid').click()">+ Add Folder</button>
+    </div>
+    <input type="file" id="fid" multiple webkitdirectory style="display:none"
+      accept="image/*" onchange="handleFiles(this.files)">
+  </div>
+
+  <div class="sec" style="padding:0">
+    <div class="sec-t" style="padding:11px 15px 7px;margin-bottom:0">
+      <span>Images <span class="badge" id="imgN">0</span></span>
+      <button class="btn bg btn-sm" onclick="applyToAll()">Apply to All</button>
+    </div>
+    <div id="blist"><div class="emp" style="padding:10px 15px">No images imported yet</div></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-t">Border Mode</div>
+    <div class="mg">
+      <div class="mb active" id="mEven"   onclick="setMode('even')">  <div class="mi">⬜</div><div class="ml">Even</div></div>
+      <div class="mb"        id="mCustom" onclick="setMode('custom')"><div class="mi">⊞</div><div class="ml">Custom</div></div>
+      <div class="mb"        id="mPrint"  onclick="setMode('print')"> <div class="mi">🖨</div><div class="ml">Print</div></div>
+      <div class="mb"        id="mBrand"  onclick="setMode('brand')"> <div class="mi">✒</div><div class="ml">Brand</div></div>
+    </div>
+  </div>
+
+  <!-- Colour — always visible -->
+  <div class="sec">
+    <div class="sec-t">Border Colour</div>
+    <div style="display:flex;gap:8px;align-items:center" class="fc">
+      <input type="color" id="bClr" value="#ffffff" oninput="onClrInput(this.value)">
+      <input type="text" id="bHex" value="#ffffff" placeholder="#ffffff" oninput="onHexInput(this.value)"
+        style="flex:1;background:var(--s3);border:1px solid var(--bd);border-radius:var(--r);padding:6px 9px;outline:none;color:var(--tx)">
+    </div>
+    <div class="swatches">
+      <div class="sw2 active" style="background:#ffffff"                  title="White"       data-hex="#ffffff" onclick="setSwatch(this)"></div>
+      <div class="sw2"        style="background:#000000;border-color:#555" title="Black"       data-hex="#000000" onclick="setSwatch(this)"></div>
+      <div class="sw2"        style="background:#f5f0eb"                  title="Warm White"  data-hex="#f5f0eb" onclick="setSwatch(this)"></div>
+      <div class="sw2"        style="background:#d4cfc9"                  title="Gallery Grey"data-hex="#d4cfc9" onclick="setSwatch(this)"></div>
+      <div class="sw2"        style="background:#ede9e1"                  title="Ivory"       data-hex="#ede9e1" onclick="setSwatch(this)"></div>
+      <div class="sw2"        style="background:#1e1e1e;border-color:#555" title="Near Black"  data-hex="#1e1e1e" onclick="setSwatch(this)"></div>
+      <div class="sw2"        style="background:#c8a96e"                  title="Gold"        data-hex="#c8a96e" onclick="setSwatch(this)"></div>
+      <div class="sw2"        style="background:#8fb3c8"                  title="Slate Blue"  data-hex="#8fb3c8" onclick="setSwatch(this)"></div>
+    </div>
+  </div>
+
+  <!-- Even border size — shown for even / print / brand -->
+  <div class="sec" id="sEven">
+    <div class="sec-t">Border Size</div>
+    <div class="fc">
+      <label>Unit</label>
+      <select id="bUnit" onchange="redraw()">
+        <option value="px">Pixels (px)</option>
+        <option value="%">Percentage of longest side (%)</option>
+      </select>
+    </div>
+    <div class="fc">
+      <label>Size <span id="bUnitLbl" style="color:var(--tx3)">px</span></label>
+      <div class="rr">
+        <input type="range" id="bRange" min="0" max="400" value="40"
+          oninput="syncRange(this.value)">
+        <span class="rv" id="bRV">40</span>
+      </div>
+      <input type="number" id="bSz" value="40" min="0" max="3000"
+        oninput="syncNum(this.value)"
+        style="background:var(--s3);border:1px solid var(--bd);border-radius:var(--r);padding:5px 9px;width:100%;outline:none;margin-top:5px;color:var(--tx)">
+    </div>
+  </div>
+
+  <!-- Custom per-side — shown only for custom mode -->
+  <div class="sec" id="sCustom" style="display:none">
+    <div class="sec-t">Per-Side Borders (px)
+      <button class="btn bg btn-sm" onclick="resetEven()">Reset Even</button>
+    </div>
+    <div class="g2">
+      <div class="fc"><label>Top</label>   <input type="number" id="cT" value="40" min="0" oninput="redraw()"></div>
+      <div class="fc"><label>Right</label> <input type="number" id="cR" value="40" min="0" oninput="redraw()"></div>
+      <div class="fc"><label>Bottom</label><input type="number" id="cB" value="40" min="0" oninput="redraw()"></div>
+      <div class="fc"><label>Left</label>  <input type="number" id="cL" value="40" min="0" oninput="redraw()"></div>
+    </div>
+    <div class="hint">Independent absolute pixel sizes per side.</div>
+  </div>
+
+  <!-- Print canvas config -->
+  <div class="sec" id="sPrint" style="display:none">
+    <div class="sec-t">Print Canvas</div>
+    <div class="fc">
+      <label>Print Size Preset</label>
+      <select id="pPre" onchange="applyPrintPre()">
+        <option value="">— Border only (no fixed canvas) —</option>
+        <optgroup label="Imperial">
+          <option value="4x6">4×6 in  (1200×1800 @300dpi)</option>
+          <option value="5x7">5×7 in  (1500×2100 @300dpi)</option>
+          <option value="8x10">8×10 in (2400×3000 @300dpi)</option>
+          <option value="8x12">8×12 in (2400×3600 @300dpi)</option>
+          <option value="10x15">10×15 in(3000×4500 @300dpi)</option>
+          <option value="11x14">11×14 in(3300×4200 @300dpi)</option>
+          <option value="12x18">12×18 in(3600×5400 @300dpi)</option>
+          <option value="16x20">16×20 in(4800×6000 @300dpi)</option>
+          <option value="16x24">16×24 in(4800×7200 @300dpi)</option>
+        </optgroup>
+        <optgroup label="ISO">
+          <option value="A5">A5 (1748×2480 @300dpi)</option>
+          <option value="A4">A4 (2480×3508 @300dpi)</option>
+          <option value="A3">A3 (3508×4961 @300dpi)</option>
+          <option value="A2">A2 (4961×7016 @300dpi)</option>
+        </optgroup>
+        <option value="custom">Custom size…</option>
+      </select>
+    </div>
+    <div class="g2" id="pCustSz" style="display:none">
+      <div class="fc"><label>Width (px)</label> <input type="number" id="pW" value="3000" min="100"></div>
+      <div class="fc"><label>Height (px)</label><input type="number" id="pH" value="4000" min="100"></div>
+    </div>
+    <div class="fc">
+      <label>Fit Mode</label>
+      <select id="pFit">
+        <option value="fit">Fit inside canvas (letterbox)</option>
+        <option value="fill">Fill canvas (may crop)</option>
+        <option value="original">Preserve original photo size</option>
+      </select>
+    </div>
+    <div class="fc">
+      <div class="sw"><span>Border inside print canvas</span>
+        <label class="swt"><input type="checkbox" id="pBIn"><span class="swk"></span></label></div>
+    </div>
+    <div class="fc">
+      <div class="sw"><span>Centre image on canvas</span>
+        <label class="swt"><input type="checkbox" id="pCtr" checked><span class="swk"></span></label></div>
+    </div>
+  </div>
+
+  <!-- Branded border -->
+  <div class="sec" id="sBrand" style="display:none">
+    <div class="sec-t">Branded Border</div>
+    <div class="fc">
+      <div class="sw"><span>Enable branded overlay</span>
+        <label class="swt"><input type="checkbox" id="brEn" onchange="redraw()"><span class="swk"></span></label></div>
+    </div>
+    <div id="brFlds">
+      <div class="fc"><label>Photographer Name</label>
+        <input type="text" id="brNm" placeholder="Jane Doe" oninput="redraw()"></div>
+      <div class="fc"><label>Project / Studio</label>
+        <input type="text" id="brPr" placeholder="Studio or project" oninput="redraw()"></div>
+      <div class="fc"><label>Website</label>
+        <input type="text" id="brWb" placeholder="storitellah.com" oninput="redraw()"></div>
+      <div class="fc"><label>Copyright</label>
+        <input type="text" id="brCp" placeholder="© 2025 Jane Doe" oninput="redraw()"></div>
+      <div class="g2">
+        <div class="fc"><label>Text Colour</label>
+          <input type="color" id="brTC" value="#1a1a1a" oninput="redraw()"></div>
+        <div class="fc"><label>Font Size (px)</label>
+          <input type="number" id="brFS" value="14" min="8" max="96" oninput="redraw()"></div>
+      </div>
+      <div class="fc"><label>Text Position</label>
+        <select id="brPos" onchange="redraw()">
+          <option value="bl">Bottom Left</option>
+          <option value="bc" selected>Bottom Centre</option>
+          <option value="br">Bottom Right</option>
+          <option value="tl">Top Left</option>
+          <option value="tc">Top Centre</option>
+          <option value="tr">Top Right</option>
+        </select>
+      </div>
+      <div class="fc"><label>Padding (px)</label>
+        <input type="number" id="brPd" value="16" min="0" max="120" oninput="redraw()"></div>
+      <div class="fc">
+        <div class="sw"><span>Include EXIF date &amp; location</span>
+          <label class="swt"><input type="checkbox" id="brEx" onchange="redraw()"><span class="swk"></span></label></div>
+      </div>
+      <div class="sep"></div>
+      <div class="fc"><label>Logo (optional)</label>
+        <button class="btn bg btn-sm btn-f" onclick="document.getElementById('lgIn').click()">Upload Logo</button>
+        <input type="file" id="lgIn" accept="image/*" style="display:none" onchange="loadLogo(this)">
+        <div id="lgRow" style="display:none;margin-top:6px;align-items:center;gap:8px;flex-wrap:wrap">
+          <img id="lgThumb" style="max-height:36px;border-radius:4px" alt="logo">
+          <button class="btn bd2c btn-sm" onclick="clearLogo()">Remove Logo</button>
+        </div>
+      </div>
+      <div class="g2">
+        <div class="fc"><label>Logo Position</label>
+          <select id="lgPos" onchange="redraw()">
+            <option value="br" selected>Bottom Right</option>
+            <option value="bl">Bottom Left</option>
+            <option value="bc">Bottom Centre</option>
+            <option value="tr">Top Right</option>
+            <option value="tl">Top Left</option>
+          </select>
+        </div>
+        <div class="fc"><label>Logo Size (px)</label>
+          <input type="number" id="lgSz" value="48" min="16" max="300" oninput="redraw()"></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /pL -->
+
+<!-- ── MAIN PANEL ─────────────────────────────────────────── -->
+<div id="pM">
+
+  <div id="cbar">
+    <div class="seg" id="cmpG">
+      <button class="active" data-m="after"  onclick="setCmp(this)">After</button>
+      <button               data-m="before" onclick="setCmp(this)">Before</button>
+      <button               data-m="split"  onclick="setCmp(this)">Split</button>
+    </div>
+    <div class="ics">
+      <span class="ic" id="icOrig">No image</span>
+      <span class="ic hi" id="icExp">—</span>
+      <span class="ic" id="icBd">—</span>
+    </div>
+    <div class="zr">
+      <button class="btn bg btn-sm" onclick="doZoom(-1)">−</button>
+      <span id="zpct">100%</span>
+      <button class="btn bg btn-sm" onclick="doZoom(1)">+</button>
+      <button class="btn bg btn-sm" onclick="zoomFit()">Fit</button>
+    </div>
+  </div>
+
+  <div id="cw">
+    <div id="est">
+      <div class="big">🖼</div>
+      <p>Import photos to begin</p>
+      <small>Drag &amp; drop or click Import · Use ← → keys to navigate images</small>
+    </div>
+    <canvas id="mc"></canvas>
+  </div>
+
+  <div id="tstrip">
+    <span id="tsEmp" style="font-size:10px;color:var(--tx3);white-space:nowrap">No images</span>
+  </div>
+
+  <div id="ep">
+    <div class="tabs">
+      <div class="tab active" onclick="swTab('print',this)">🖨 Print Export</div>
+      <div class="tab"        onclick="swTab('soft',this)" >💾 Soft Copy</div>
+      <div class="tab"        onclick="swTab('batch',this)">⚡ Batch</div>
+      <div class="tab"        onclick="swTab('bkup',this)" >🗄 Backup</div>
+    </div>
+
+    <!-- PRINT -->
+    <div class="tb active" id="tb-print">
+      <div>
+        <div class="ebox">
+          <div class="er"><span>Original</span>      <span id="es-o">—</span></div>
+          <div class="er"><span>Export canvas</span> <span id="es-c">—</span></div>
+          <div class="er"><span>Border</span>        <span id="es-b">—</span></div>
+          <div class="er"><span>Format</span>        <span id="es-f">JPEG</span></div>
+          <div class="er"><span>Quality</span>       <span id="es-q">100%</span></div>
+          <div class="er"><span>Est. size</span>     <span id="es-s">—</span></div>
+        </div>
+        <div class="g2">
+          <div class="fc"><label>Format</label>
+            <select id="pFmt" onchange="updSummary()">
+              <option value="jpeg">JPEG</option>
+              <option value="png">PNG (lossless)</option>
+            </select>
+          </div>
+          <div class="fc"><label>Quality (1–100)</label>
+            <input type="number" id="pQ" value="100" min="1" max="100" oninput="updSummary()">
+          </div>
+        </div>
+        <div class="fc">
+          <div class="sw"><span>Include manifest JSON</span>
+            <label class="swt"><input type="checkbox" id="pMfst" checked><span class="swk"></span></label></div>
+        </div>
+      </div>
+      <div>
+        <button class="btn bp btn-f" style="margin-bottom:7px" onclick="exportOne('print')">Export This Image</button>
+        <button class="btn bs btn-f" style="margin-bottom:7px" onclick="exportAll('print')">Export All as Print</button>
+        <div class="prog"><div class="pf" id="pp-print"></div></div>
+      </div>
+    </div>
+
+    <!-- SOFT COPY -->
+    <div class="tb" id="tb-soft">
+      <div>
+        <div class="fc"><label>Preset</label>
+          <select id="sPre" onchange="applySoftPre()">
+            <option value="">— Select preset —</option>
+            <option value="ig-sq">Instagram Square (1080×1080)</option>
+            <option value="ig-pt">Instagram Portrait (1080×1350)</option>
+            <option value="ig-ls">Instagram Landscape (1080×566)</option>
+            <option value="wa">WhatsApp (1600×900)</option>
+            <option value="em">Email (800×600)</option>
+            <option value="web">Website Portfolio (2000×1333)</option>
+            <option value="fhd">Full HD (1920×1080)</option>
+            <option value="4k">4K (3840×2160)</option>
+            <option value="8k">8K (7680×4320)</option>
+            <option value="cu">Custom</option>
+          </select>
+        </div>
+        <div class="g2">
+          <div class="fc"><label>Max Width (px)</label> <input type="number" id="sW" value="1920" min="100"></div>
+          <div class="fc"><label>Max Height (px)</label><input type="number" id="sH" value="1080" min="100"></div>
+        </div>
+        <div class="g2">
+          <div class="fc"><label>Format</label>
+            <select id="sFmt">
+              <option value="jpeg">JPEG</option>
+              <option value="png">PNG</option>
+              <option value="webp">WebP</option>
+            </select>
+          </div>
+          <div class="fc"><label>Quality %</label>
+            <input type="number" id="sQ" value="88" min="1" max="100">
+          </div>
+        </div>
+        <div class="fc">
+          <div class="sw"><span>Strip GPS metadata on export</span>
+            <label class="swt"><input type="checkbox" id="stripGps"><span class="swk"></span></label></div>
+        </div>
+        <div class="fc">
+          <div class="sw"><span>Add watermark text</span>
+            <label class="swt"><input type="checkbox" id="wmOn" onchange="redraw()"><span class="swk"></span></label></div>
+        </div>
+        <div class="fc">
+          <input type="text" id="wmTxt" placeholder="© Your Name 2025" oninput="redraw()">
+        </div>
+      </div>
+      <div>
+        <button class="btn bp btn-f" style="margin-bottom:7px" onclick="exportOne('soft')">Export This Image</button>
+        <button class="btn bs btn-f" style="margin-bottom:7px" onclick="exportAll('soft')">Export All Soft Copies</button>
+        <div class="prog"><div class="pf" id="pp-soft"></div></div>
+      </div>
+    </div>
+
+    <!-- BATCH -->
+    <div class="tb" id="tb-batch">
+      <div>
+        <div class="fc"><label>Filename suffix</label>
+          <div class="chips" style="margin-bottom:6px">
+            <span class="chip" onclick="setSuffix('_bordered',this)">_bordered</span>
+            <span class="chip active" onclick="setSuffix('_print',this)">_print</span>
+            <span class="chip" onclick="setSuffix('_web',this)">_web</span>
+            <span class="chip" onclick="setSuffix('_storitellah',this)">_storitellah</span>
+            <span class="chip" onclick="setSuffix('_branded',this)">_branded</span>
+          </div>
+          <input type="text" id="sfxIn" value="_print" placeholder="_bordered" oninput="S.suffix=this.value">
+        </div>
+        <div class="fc">
+          <div class="sw"><span>Generate manifest JSON</span>
+            <label class="swt"><input type="checkbox" id="bMfst" checked><span class="swk"></span></label></div>
+        </div>
+        <div class="fc">
+          <div class="sw"><span>Generate CSV metadata</span>
+            <label class="swt"><input type="checkbox" id="bCsv"><span class="swk"></span></label></div>
+        </div>
+        <div class="fc">
+          <div class="sw"><span>Generate print order summary</span>
+            <label class="swt"><input type="checkbox" id="bPO"><span class="swk"></span></label></div>
+        </div>
+      </div>
+      <div>
+        <button class="btn bp btn-f" style="margin-bottom:7px" onclick="batchExport()">⚡ Batch Export All</button>
+        <button class="btn bg btn-f" style="margin-bottom:7px" onclick="applyToAll()">✓ Apply Settings to All</button>
+        <div class="prog"><div class="pf" id="pp-batch"></div></div>
+        <div class="log" id="blog"></div>
+      </div>
+    </div>
+
+    <!-- BACKUP -->
+    <div class="tb" id="tb-bkup">
+      <div>
+        <p style="font-size:12px;color:var(--tx2);margin-bottom:10px">Save all settings and image metadata locally as JSON. Restore anytime to continue your session.</p>
+        <div class="fc">
+          <div class="sw"><span>Include image metadata</span>
+            <label class="swt"><input type="checkbox" id="bkMeta" checked><span class="swk"></span></label></div>
+        </div>
+        <div class="fc">
+          <div class="sw"><span>Include export settings</span>
+            <label class="swt"><input type="checkbox" id="bkExp" checked><span class="swk"></span></label></div>
+        </div>
+      </div>
+      <div>
+        <button class="btn bp  btn-f" style="margin-bottom:7px" onclick="dlBackup()">⬇ Download Backup JSON</button>
+        <button class="btn bg  btn-f" style="margin-bottom:7px" onclick="trigRestore()">↩ Restore from JSON</button>
+        <button class="btn bm  btn-f" style="margin-bottom:7px" onclick="dlManifest()">📄 Manifest JSON</button>
+        <button class="btn bm  btn-f" style="margin-bottom:7px" onclick="dlCSV()">📊 Metadata CSV</button>
+        <button class="btn bm  btn-f" onclick="dlPrintOrder()">🖨 Print Order TXT</button>
+      </div>
+    </div>
+
+  </div><!-- /ep -->
+</div><!-- /pM -->
+
+<!-- ── RIGHT PANEL ────────────────────────────────────────── -->
+<div id="pR" class="panel">
+
+  <!-- Per-image override -->
+  <div class="sec">
+    <div class="sec-t">Per-Image Override
+      <button class="btn bg btn-sm" id="ovrBtn" onclick="toggleOvr()">Enable</button>
+    </div>
+    <div id="ovrPanel">
+      <div class="ot">Override active for this image
+        <button class="btn bd2c btn-sm" onclick="clearOvr()">Clear</button>
+      </div>
+      <div class="fc"><label>Border size (px)</label>
+        <input type="number" id="oSz" min="0" max="3000" oninput="redraw()"></div>
+      <div class="fc">
+        <label>Border colour</label>
+        <div style="display:flex;gap:7px;align-items:center">
+          <input type="color" id="oClr" value="#ffffff" oninput="redraw()">
+          <input type="text" id="oHex" value="#ffffff" oninput="syncOvrHex()"
+            style="flex:1;background:var(--s3);border:1px solid var(--bd);border-radius:var(--r);padding:5px 9px;outline:none;color:var(--tx)">
+        </div>
+      </div>
+      <div class="hint">Override only affects this image. Others use global settings.</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-t">Image Metadata</div>
+    <div id="metaP"><div class="emp">Select an image to view metadata</div></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-t">Capture Date</div>
+    <div id="cdMsg" class="emp" style="margin-bottom:7px">Capture date not found</div>
+    <div class="fc">
+      <label>Date (editable)</label>
+      <input type="text" id="cdIn" placeholder="2025-06-08 14:30" oninput="saveCD()">
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-t">Preview Info</div>
+    <div id="pvInfo"><div class="emp">No preview yet</div></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-t">Output Files
+      <button class="btn bg btn-sm" onclick="refreshOut()">Refresh</button>
+    </div>
+    <div id="outList"><div class="emp">No output files yet</div></div>
+  </div>
+
+</div><!-- /pR -->
+</div><!-- /app -->
+
+<div id="toast"></div>
+
+<script>
+'use strict';
+
+// ── State ─────────────────────────────────────────────────────────────────────
+const S = {
+  images:    [],
+  sel:       null,
+  mode:      'even',
+  color:     '#ffffff',
+  cmp:       'after',
+  zoom:      1,
+  suffix:    '_print',
+  logoImg:   null,
+  ovrActive: false,   // per-image override active?
+};
+
+const PSZ = {
+  '4x6':[1200,1800],'5x7':[1500,2100],'8x10':[2400,3000],
+  '8x12':[2400,3600],'10x15':[3000,4500],'11x14':[3300,4200],
+  '12x18':[3600,5400],'16x20':[4800,6000],'16x24':[4800,7200],
+  'A5':[1748,2480],'A4':[2480,3508],'A3':[3508,4961],'A2':[4961,7016],
+};
+const SSZ = {
+  'ig-sq':[1080,1080],'ig-pt':[1080,1350],'ig-ls':[1080,566],
+  'wa':[1600,900],'em':[800,600],'web':[2000,1333],
+  'fhd':[1920,1080],'4k':[3840,2160],'8k':[7680,4320],
+};
+
+// ── File import ───────────────────────────────────────────────────────────────
+function handleFiles(files) {
+  const arr = Array.from(files).filter(f => f.type.startsWith('image/') ||
+    /\.(jpe?g|png|webp|gif|bmp|tiff?|heic?)$/i.test(f.name));
+  if (!arr.length) { toast('No supported image files found','warn'); return; }
+  toast(`Loading ${arr.length} file(s)…`);
+  (async () => {
+    for (const f of arr) await loadFile(f);
+    renderAll();
+    if (S.sel === null && S.images.length) selectImg(0);
+    else renderAll();
+    toast(`${arr.length} file(s) imported`, 'ok');
+  })();
+}
+
+function loadFile(file) {
+  return new Promise(resolve => {
+    const id    = 'i' + Date.now() + '_' + Math.random().toString(36).slice(2,7);
+    const entry = { id, name: file.name, file,
+      dataUrl: null, img: null, meta: {}, customDate: '',
+      noPreview: null, ovr: null };  // ovr = {size,color} or null
+
+    const isPreviewable = /\.(jpe?g|png|webp|gif|bmp)$/i.test(file.name) ||
+      ['image/jpeg','image/png','image/webp','image/gif','image/bmp'].includes(file.type);
+    const isHeic = /\.heic?$/i.test(file.name);
+    const isTiff = /\.tiff?$/i.test(file.name) || file.type === 'image/tiff';
+
+    if (!isPreviewable) {
+      entry.noPreview = isHeic
+        ? 'HEIC format: browser preview not supported.\nMetadata extracted via server.'
+        : isTiff
+          ? 'TIFF format: preview not supported in this browser.\nMetadata extraction attempted.'
+          : 'Format not previewable in browser.';
+      S.images.push(entry);
+      uploadForMeta(entry, file, resolve);
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = e => {
+      entry.dataUrl = e.target.result;
+      const img = new Image();
+      img.onload  = () => { entry.img = img; S.images.push(entry); uploadForMeta(entry, file, resolve); };
+      img.onerror = () => { entry.noPreview = 'Decode failed.'; S.images.push(entry); uploadForMeta(entry, file, resolve); };
+      img.src = entry.dataUrl;
+    };
+    reader.onerror = () => { entry.noPreview = 'File read error.'; S.images.push(entry); resolve(); };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function uploadForMeta(entry, file, resolve) {
+  try {
+    const fd = new FormData();
+    fd.append('file', file, file.name);
+    const r = await fetch('/api/upload', { method:'POST', body:fd });
+    if (r.ok) {
+      const d = await r.json();
+      if (d.files && d.files[0]) {
+        entry.uploadPath = d.files[0].uploadPath;
+        Object.assign(entry.meta, d.files[0].meta || {});
+      }
+    }
+  } catch { /* server offline — continue without meta */ }
+  resolve();
+}
+
+// ── Rendering ─────────────────────────────────────────────────────────────────
+function renderAll() {
+  renderList();
+  renderStrip();
+  document.getElementById('imgN').textContent = S.images.length;
+}
+
+function renderList() {
+  const el = document.getElementById('blist');
+  if (!S.images.length) {
+    el.innerHTML = '<div class="emp" style="padding:10px 15px">No images imported yet</div>';
+    return;
+  }
+  el.innerHTML = S.images.map((e,i) => `
+    <div class="bi${i===S.sel?' sel':''}" onclick="selectImg(${i})">
+      <div class="bi-th">${e.img ? `<img src="${e.dataUrl}" alt="">` : '<span>📄</span>'}</div>
+      <div class="bi-inf">
+        <div class="bi-nm">${esc(e.name)}${e.ovr?'<span class="bi-ovr">OVR</span>':''}</div>
+        <div class="bi-dm">${e.img ? e.img.naturalWidth+'×'+e.img.naturalHeight : (e.noPreview?'No preview':'—')}</div>
+      </div>
+      <button class="bi-del" onclick="event.stopPropagation();rmImg(${i})" title="Remove">✕</button>
+    </div>`).join('');
+}
+
+function renderStrip() {
+  const s = document.getElementById('tstrip');
+  const em = document.getElementById('tsEmp');
+  if (!S.images.length) { s.innerHTML=''; s.appendChild(em); return; }
+  s.innerHTML = S.images.map((e,i)=>`
+    <div class="tn${i===S.sel?' sel':''}" onclick="selectImg(${i})" title="${esc(e.name)}">
+      ${e.img ? `<img src="${e.dataUrl}" alt="">` : '<div class="np">📄</div>'}
+    </div>`).join('');
+}
+
+function selectImg(i) {
+  S.sel = i;
+  renderAll();
+  const e = S.images[i];
+  if (e) { renderMeta(e); loadOvrPanel(e); redraw(); }
+}
+
+function rmImg(i) {
+  S.images.splice(i,1);
+  S.sel = S.images.length ? Math.min(S.sel||0, S.images.length-1) : null;
+  renderAll();
+  if (S.sel !== null) selectImg(S.sel); else clearCanvas();
+}
+
+// ── Metadata display ──────────────────────────────────────────────────────────
+function renderMeta(e) {
+  const m = e.meta||{};
+  const rows = [
+    ['Filename',  e.name],
+    ['Dimensions',e.img ? `${e.img.naturalWidth} × ${e.img.naturalHeight} px`:'—'],
+    ['File Size', m.fileSize ? fmtB(m.fileSize):'—'],
+    ['Camera',    [m.cameraMake,m.cameraModel].filter(Boolean).join(' ')||'—'],
+    ['Lens',      m.lensModel||'—'],
+    ['Focal Len', m.focalLength ? m.focalLength+' mm':'—'],
+    ['Aperture',  m.aperture ? 'f/'+parseFloat(m.aperture).toFixed(1):'—'],
+    ['ISO',       m.isoSpeed||'—'],
+    ['Shutter',   m.exposureTime ? frac(parseFloat(m.exposureTime)):'—'],
+    ['DPI',       m.dpiResX ? m.dpiResX+' × '+m.dpiResY:'—'],
+    ['Colour Spc',m.colorSpace||'—'],
+    ['GPS Lat',   m.gpsLatitude||'—'],
+    ['GPS Lon',   m.gpsLongitude||'—'],
+    ['Created',   m.fileCreated  ? m.fileCreated.slice(0,10):'—'],
+    ['Modified',  m.fileModified ? m.fileModified.slice(0,10):'—'],
+  ];
+  document.getElementById('metaP').innerHTML =
+    `<table class="mt">${rows.map(([k,v])=>`<tr><td>${k}</td><td>${esc(String(v))}</td></tr>`).join('')}</table>`;
+
+  const cd = document.getElementById('cdIn');
+  const cm = document.getElementById('cdMsg');
+  if (m.captureDate) { cm.style.display='none'; cd.value = m.captureDate.slice(0,19).replace('T',' '); }
+  else               { cm.style.display='block'; cd.value = e.customDate||''; }
+}
+
+function saveCD() {
+  if (S.sel===null) return;
+  S.images[S.sel].customDate = document.getElementById('cdIn').value;
+}
+
+// ── Per-image override ────────────────────────────────────────────────────────
+function loadOvrPanel(e) {
+  const panel = document.getElementById('ovrPanel');
+  const btn   = document.getElementById('ovrBtn');
+  if (e.ovr) {
+    panel.style.display='block';
+    btn.textContent='Clear Override';
+    document.getElementById('oSz').value  = e.ovr.size;
+    document.getElementById('oClr').value = e.ovr.color;
+    document.getElementById('oHex').value = e.ovr.color;
+  } else {
+    panel.style.display='none';
+    btn.textContent='Enable';
+  }
+}
+
+function toggleOvr() {
+  if (S.sel===null) return;
+  const e = S.images[S.sel];
+  if (e.ovr) { e.ovr=null; } else {
+    e.ovr = { size: parseInt(document.getElementById('bSz').value)||40, color: S.color };
+  }
+  loadOvrPanel(e);
+  renderList();
+  redraw();
+}
+
+function clearOvr() {
+  if (S.sel===null) return;
+  S.images[S.sel].ovr = null;
+  loadOvrPanel(S.images[S.sel]);
+  renderList();
+  redraw();
+}
+
+function syncOvrHex() {
+  const v = document.getElementById('oHex').value.trim();
+  if (/^#[0-9a-fA-F]{6}$/.test(v)) {
+    document.getElementById('oClr').value = v;
+    if (S.sel!==null && S.images[S.sel].ovr) S.images[S.sel].ovr.color = v;
+    redraw();
+  }
+}
+
+// ── Border values ─────────────────────────────────────────────────────────────
+function getBorders(entry) {
+  // Per-image override takes priority
+  if (entry && entry.ovr) {
+    const px = Math.max(0, entry.ovr.size||0);
+    return { top:px, right:px, bottom:px, left:px, color: entry.ovr.color };
+  }
+  if (S.mode==='custom') {
+    return {
+      top:   iv('cT'), right: iv('cR'),
+      bottom:iv('cB'), left:  iv('cL'),
+      color: S.color,
+    };
+  }
+  let px = parseFloat(document.getElementById('bSz').value)||0;
+  if (document.getElementById('bUnit').value==='%') {
+    const e = S.sel!==null ? S.images[S.sel]?.img : null;
+    if (e) px = Math.round(Math.max(e.naturalWidth,e.naturalHeight)*px/100);
+  }
+  px = Math.max(0,Math.round(px));
+  return { top:px, right:px, bottom:px, left:px, color:S.color };
+}
+
+function iv(id) { return Math.max(0, parseInt(document.getElementById(id).value)||0); }
+
+// ── Canvas preview ────────────────────────────────────────────────────────────
+function redraw() {
+  const entry = S.sel!==null ? S.images[S.sel] : null;
+  const mc    = document.getElementById('mc');
+  const es    = document.getElementById('est');
+
+  if (!entry) { mc.style.display='none'; es.style.display='block'; clearChips(); return; }
+
+  mc.style.display='block';
+  es.style.display='none';
+
+  if (!entry.img) {
+    const ctx = mc.getContext('2d');
+    mc.width=420; mc.height=200;
+    ctx.fillStyle='#1e2125';
+    ctx.fillRect(0,0,420,200);
+    ctx.fillStyle='#4e5660';
+    ctx.font='13px -apple-system,sans-serif';
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    const ls=(entry.noPreview||'No preview').split('\n');
+    ls.forEach((l,i)=>ctx.fillText(l,210,85+i*22));
+    ctx.fillStyle='#2e3540';
+    ctx.font='11px -apple-system,sans-serif';
+    ctx.fillText(entry.name,210,168);
+    clearChips(); return;
+  }
+
+  const b   = getBorders(entry);
+  const iw  = entry.img.naturalWidth;
+  const ih  = entry.img.naturalHeight;
+  const fw  = iw + b.left + b.right;
+  const fh  = ih + b.top  + b.bottom;
+  const cw  = document.getElementById('cw');
+  const mxW = (cw.clientWidth  - 40) * S.zoom;
+  const mxH = (cw.clientHeight - 40) * S.zoom;
+  const sc  = Math.min(mxW/fw, mxH/fh);
+
+  mc.width  = Math.max(1, Math.round(fw*sc));
+  mc.height = Math.max(1, Math.round(fh*sc));
+  const ctx = mc.getContext('2d');
+
+  if (S.cmp==='before') {
+    ctx.drawImage(entry.img,0,0,mc.width,mc.height);
+  } else if (S.cmp==='split') {
+    const half = mc.width/2;
+    // left half = original
+    ctx.save(); ctx.beginPath(); ctx.rect(0,0,half,mc.height); ctx.clip();
+    ctx.drawImage(entry.img,0,0,mc.width,mc.height);
+    ctx.restore();
+    // right half = bordered
+    ctx.save(); ctx.beginPath(); ctx.rect(half,0,half,mc.height); ctx.clip();
+    ctx.fillStyle=b.color; ctx.fillRect(half,0,half,mc.height);
+    ctx.drawImage(entry.img, Math.round(b.left*sc), Math.round(b.top*sc), Math.round(iw*sc), Math.round(ih*sc));
+    ctx.restore();
+    // divider line
+    ctx.strokeStyle='rgba(200,169,110,.75)'; ctx.lineWidth=2;
+    ctx.setLineDash([6,4]);
+    ctx.beginPath(); ctx.moveTo(half,0); ctx.lineTo(half,mc.height); ctx.stroke();
+    ctx.setLineDash([]);
+  } else {
+    ctx.fillStyle=b.color;
+    ctx.fillRect(0,0,mc.width,mc.height);
+    ctx.drawImage(entry.img, Math.round(b.left*sc), Math.round(b.top*sc), Math.round(iw*sc), Math.round(ih*sc));
+  }
+
+  if (S.cmp!=='before') {
+    if (document.getElementById('brEn').checked) drawBrand(ctx,mc.width,mc.height,sc,entry,b);
+    if (document.getElementById('wmOn').checked) {
+      const wt=document.getElementById('wmTxt').value.trim();
+      if (wt) drawWM(ctx,wt,mc.width,mc.height);
+    }
+  }
+
+  updChips(entry,b);
+  updPvInfo(entry,b);
+  updSummary();
+}
+
+function drawBrand(ctx,W,H,sc,entry,b) {
+  const nm  = document.getElementById('brNm').value.trim();
+  const pr  = document.getElementById('brPr').value.trim();
+  const wb  = document.getElementById('brWb').value.trim();
+  const cp  = document.getElementById('brCp').value.trim();
+  const pos = document.getElementById('brPos').value;
+  const fs  = parseInt(document.getElementById('brFS').value)||14;
+  const tc  = document.getElementById('brTC').value;
+  const pad = parseInt(document.getElementById('brPd').value)||16;
+  const exf = document.getElementById('brEx').checked;
+
+  const parts=[nm,pr,wb,cp].filter(Boolean);
+  if (exf) {
+    const m=entry.meta||{};
+    const d=m.captureDate||entry.customDate;
+    if (d) parts.push('📅 '+d.toString().slice(0,10));
+    if (m.gpsLatitude&&m.gpsLongitude)
+      parts.push('📍 '+parseFloat(m.gpsLatitude).toFixed(4)+', '+parseFloat(m.gpsLongitude).toFixed(4));
+  }
+  if (!parts.length && !S.logoImg) return;
+
+  const sfs  = Math.max(8, fs*sc);
+  const lineH= sfs*1.55;
+  const sPad = pad*sc;
+  const fromB= pos.startsWith('b');
+
+  ctx.font=`${sfs}px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif`;
+  ctx.textBaseline='bottom';
+  ctx.fillStyle=tc;
+
+  // horizontal align
+  let tx;
+  if (pos.endsWith('l'))      { ctx.textAlign='left';   tx=sPad; }
+  else if (pos.endsWith('r')) { ctx.textAlign='right';  tx=W-sPad; }
+  else                        { ctx.textAlign='center'; tx=W/2; }
+
+  parts.forEach((p,i) => {
+    const y=fromB ? H-sPad-(parts.length-1-i)*lineH : sPad+(i+1)*lineH;
+    // text shadow for readability on any background
+    ctx.shadowColor='rgba(0,0,0,.45)'; ctx.shadowBlur=4; ctx.shadowOffsetX=1; ctx.shadowOffsetY=1;
+    ctx.fillText(p,tx,y);
+    ctx.shadowColor='transparent'; ctx.shadowBlur=0; ctx.shadowOffsetX=0; ctx.shadowOffsetY=0;
+  });
+
+  // logo
+  if (S.logoImg) {
+    const lp=document.getElementById('lgPos').value;
+    const lsz=parseInt(document.getElementById('lgSz').value)||48;
+    const sl=Math.round(lsz*sc);
+    let lx = lp.endsWith('r') ? W-sl-sPad : lp.endsWith('l') ? sPad : (W-sl)/2;
+    let ly = lp.startsWith('b') ? H-sl-sPad : sPad;
+    ctx.drawImage(S.logoImg,lx,ly,sl,sl);
+  }
+}
+
+function drawWM(ctx,text,W,H) {
+  ctx.save();
+  ctx.globalAlpha=0.30;
+  ctx.font=`${Math.max(14,W*0.022)}px -apple-system,sans-serif`;
+  ctx.fillStyle='#ffffff';
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.translate(W/2,H/2); ctx.rotate(-Math.PI/6);
+  ctx.fillText(text,0,0);
+  // second pass darker for contrast
+  ctx.globalAlpha=0.15;
+  ctx.fillStyle='#000000';
+  ctx.fillText(text,1,1);
+  ctx.restore();
+}
+
+function clearCanvas() {
+  const mc=document.getElementById('mc');
+  mc.style.display='none';
+  document.getElementById('est').style.display='block';
+  clearChips();
+}
+
+function clearChips() {
+  document.getElementById('icOrig').textContent='No image';
+  document.getElementById('icExp').textContent='—';
+  document.getElementById('icBd').textContent='—';
+  document.getElementById('pvInfo').innerHTML='<div class="emp">No preview yet</div>';
+}
+
+function updChips(e,b) {
+  if (!e||!e.img) { clearChips(); return; }
+  const ew=e.img.naturalWidth+b.left+b.right;
+  const eh=e.img.naturalHeight+b.top+b.bottom;
+  document.getElementById('icOrig').textContent=`${e.img.naturalWidth}×${e.img.naturalHeight}`;
+  document.getElementById('icExp').textContent =`→ ${ew}×${eh}`;
+  document.getElementById('icBd').textContent  =`T${b.top} R${b.right} B${b.bottom} L${b.left}`;
+}
+
+function updPvInfo(e,b) {
+  if (!e||!e.img||!b) { document.getElementById('pvInfo').innerHTML='<div class="emp">No preview yet</div>'; return; }
+  const ew=e.img.naturalWidth+b.left+b.right;
+  const eh=e.img.naturalHeight+b.top+b.bottom;
+  document.getElementById('pvInfo').innerHTML=`
+    <table class="mt">
+      <tr><td>Original</td>   <td>${e.img.naturalWidth}×${e.img.naturalHeight}px</td></tr>
+      <tr><td>Export size</td><td>${ew}×${eh}px</td></tr>
+      <tr><td>T/R/B/L</td>    <td>${b.top}/${b.right}/${b.bottom}/${b.left}px</td></tr>
+      <tr><td>Colour</td>     <td>${b.color}</td></tr>
+      <tr><td>Mode</td>       <td>${S.mode}</td></tr>
+      <tr><td>Zoom</td>       <td>${Math.round(S.zoom*100)}%</td></tr>
+    </table>`;
+}
+
+function updSummary() {
+  const e = S.sel!==null ? S.images[S.sel] : null;
+  if (!e||!e.img) return;
+  const b=getBorders(e);
+  const ew=e.img.naturalWidth+b.left+b.right;
+  const eh=e.img.naturalHeight+b.top+b.bottom;
+  const q=parseInt(document.getElementById('pQ').value)||100;
+  const fmt=document.getElementById('pFmt').value;
+  // rough JPEG size estimate: w*h*3 * quality/100 / compression_ratio(~8)
+  const estBytes = fmt==='png' ? ew*eh*3/6 : ew*eh*3*(q/100)/8;
+  document.getElementById('es-o').textContent =`${e.img.naturalWidth}×${e.img.naturalHeight}`;
+  document.getElementById('es-c').textContent =`${ew}×${eh}`;
+  document.getElementById('es-b').textContent =`T${b.top} R${b.right} B${b.bottom} L${b.left}px`;
+  document.getElementById('es-f').textContent =fmt.toUpperCase();
+  document.getElementById('es-q').textContent =q+'%';
+  document.getElementById('es-s').textContent =fmtB(estBytes)+' est.';
+}
+
+// ── Mode switching ────────────────────────────────────────────────────────────
+function setMode(m) {
+  S.mode=m;
+  ['Even','Custom','Print','Brand'].forEach(n=>{
+    document.getElementById('m'+n).classList.toggle('active', n.toLowerCase()===m);
+  });
+  // secEven: shown for even, print, brand (all need a border size)
+  document.getElementById('sEven').style.display  = m==='custom' ? 'none' : 'block';
+  document.getElementById('sCustom').style.display= m==='custom' ? 'block': 'none';
+  document.getElementById('sPrint').style.display = m==='print'  ? 'block': 'none';
+  document.getElementById('sBrand').style.display = m==='brand'  ? 'block': 'none';
+  redraw();
+}
+
+// ── Colour controls ───────────────────────────────────────────────────────────
+function onClrInput(v) {
+  S.color=v;
+  document.getElementById('bHex').value=v;
+  document.querySelectorAll('.sw2').forEach(s=>s.classList.remove('active'));
+  redraw();
+}
+
+function onHexInput(v) {
+  if (/^#[0-9a-fA-F]{6}$/.test(v.trim())) {
+    S.color=v.trim();
+    document.getElementById('bClr').value=v.trim();
+    document.querySelectorAll('.sw2').forEach(s=>s.classList.remove('active'));
+    redraw();
+  }
+}
+
+function setSwatch(el) {
+  S.color=el.dataset.hex;
+  document.getElementById('bClr').value=S.color;
+  document.getElementById('bHex').value=S.color;
+  document.querySelectorAll('.sw2').forEach(s=>s.classList.remove('active'));
+  el.classList.add('active');
+  redraw();
+}
+
+function syncRange(v) {
+  document.getElementById('bSz').value=v;
+  document.getElementById('bRV').textContent=v;
+  document.getElementById('bUnitLbl').textContent=document.getElementById('bUnit').value;
+  redraw();
+}
+
+function syncNum(v) {
+  document.getElementById('bRange').value=Math.min(v,400);
+  document.getElementById('bRV').textContent=v;
+  redraw();
+}
+
+function resetEven() {
+  const v=document.getElementById('bSz').value;
+  ['cT','cR','cB','cL'].forEach(id=>document.getElementById(id).value=v);
+  redraw();
+}
+
+// ── Compare / zoom ────────────────────────────────────────────────────────────
+function setCmp(btn) {
+  S.cmp=btn.dataset.m;
+  document.querySelectorAll('#cmpG button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  redraw();
+}
+
+function doZoom(d) {
+  S.zoom=Math.max(0.1, Math.min(4, S.zoom*(d>0?1.25:0.8)));
+  document.getElementById('zpct').textContent=Math.round(S.zoom*100)+'%';
+  redraw();
+}
+function zoomFit() { S.zoom=1; document.getElementById('zpct').textContent='100%'; redraw(); }
+
+// ── Tab switching ─────────────────────────────────────────────────────────────
+function swTab(nm,el) {
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tb').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tb-'+nm).classList.add('active');
+}
+
+// ── Print / Soft presets ──────────────────────────────────────────────────────
+function applyPrintPre() {
+  const v=document.getElementById('pPre').value;
+  document.getElementById('pCustSz').style.display=v==='custom'?'grid':'none';
+  if (PSZ[v]) { document.getElementById('pW').value=PSZ[v][0]; document.getElementById('pH').value=PSZ[v][1]; }
+}
+
+function applySoftPre() {
+  const v=document.getElementById('sPre').value;
+  if (SSZ[v]) { document.getElementById('sW').value=SSZ[v][0]; document.getElementById('sH').value=SSZ[v][1]; }
+}
+
+// ── Suffix chips ──────────────────────────────────────────────────────────────
+function setSuffix(s,el) {
+  S.suffix=s;
+  document.getElementById('sfxIn').value=s;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ── Logo ──────────────────────────────────────────────────────────────────────
+function loadLogo(input) {
+  const f=input.files[0]; if (!f) return;
+  const r=new FileReader();
+  r.onload=e=>{
+    const img=new Image();
+    img.onload=()=>{
+      S.logoImg=img;
+      document.getElementById('lgThumb').src=e.target.result;
+      document.getElementById('lgRow').style.display='flex';
+      redraw();
+    };
+    img.src=e.target.result;
+  };
+  r.readAsDataURL(f);
+}
+
+function clearLogo() {
+  S.logoImg=null;
+  document.getElementById('lgRow').style.display='none';
+  document.getElementById('lgIn').value='';
+  redraw();
+}
+
+// ── Apply settings to all images ──────────────────────────────────────────────
+function applyToAll() {
+  const b=getBorders(null); // global settings only
+  S.images.forEach(e=>{
+    if (!e.ovr) return; // don't stomp explicit overrides
+  });
+  toast(`Global settings active for all ${S.images.length} image(s) without overrides`,'ok');
+}
+
+// ── Export canvas builder ─────────────────────────────────────────────────────
+// Returns a full-resolution canvas or null
+function buildCanvas(entry, opts) {
+  // opts: {borders, maxW, maxH, printW, printH, printFit, borderInside,
+  //        branded, watermark, format, quality}
+  const img=entry.img;
+  if (!img) return null;
+  const b=opts.borders;
+  const {top,right,bottom,left}=b;
+  const iw0=img.naturalWidth, ih0=img.naturalHeight;
+
+  const canvas=document.createElement('canvas');
+  const ctx=canvas.getContext('2d');
+
+  if (opts.printW && opts.printH) {
+    // ── Fixed print canvas ────────────────────────────────────────────────────
+    const pw=opts.printW, ph=opts.printH;
+    canvas.width=pw; canvas.height=ph;
+    ctx.fillStyle=b.color;
+    ctx.fillRect(0,0,pw,ph);
+
+    const bIn=opts.borderInside;
+    const availW=bIn ? pw-left-right : pw;
+    const availH=bIn ? ph-top-bottom : ph;
+    const fit=opts.printFit||'fit';
+    let dw,dh,dx,dy;
+    if (fit==='fill') {
+      const sc=Math.max(availW/iw0, availH/ih0);
+      dw=Math.round(iw0*sc); dh=Math.round(ih0*sc);
+      dx=Math.round((pw-dw)/2); dy=Math.round((ph-dh)/2);
+    } else if (fit==='original') {
+      dw=iw0; dh=ih0;
+      dx=Math.round((pw-dw)/2); dy=Math.round((ph-dh)/2);
+    } else {
+      // fit
+      const sc=Math.min(availW/iw0, availH/ih0);
+      dw=Math.round(iw0*sc); dh=Math.round(ih0*sc);
+      if (bIn) { dx=left+Math.round((availW-dw)/2); dy=top+Math.round((availH-dh)/2); }
+      else     { dx=Math.round((pw-dw)/2);          dy=Math.round((ph-dh)/2); }
+    }
+    ctx.drawImage(img,dx,dy,dw,dh);
+
+  } else {
+    // ── Standard: add border around original size ─────────────────────────────
+    let iw=iw0, ih=ih0;
+    let sc=1;
+
+    if (opts.maxW || opts.maxH) {
+      const fw0=iw+left+right, fh0=ih+top+bottom;
+      const mw=opts.maxW||Infinity, mh=opts.maxH||Infinity;
+      sc=Math.min(mw/fw0, mh/fh0, 1); // never upscale
+      iw=Math.round(iw0*sc); ih=Math.round(ih0*sc);
+    }
+
+    // Scaled border values
+    const sTop=Math.round(top*sc),   sRight=Math.round(right*sc);
+    const sBot=Math.round(bottom*sc),sLeft=Math.round(left*sc);
+
+    canvas.width  = iw+sLeft+sRight;
+    canvas.height = ih+sTop+sBot;
+    ctx.fillStyle=b.color;
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(img, sLeft, sTop, iw, ih);
+  }
+
+  // Branded overlay at full canvas resolution (sc=1 equivalent)
+  if (opts.branded && document.getElementById('brEn').checked) {
+    drawBrand(ctx, canvas.width, canvas.height, 1, entry, b);
+  }
+  // Watermark
+  if (opts.watermark) drawWM(ctx, opts.watermark, canvas.width, canvas.height);
+
+  return canvas;
+}
+
+// ── Export ────────────────────────────────────────────────────────────────────
+async function exportOne(type) {
+  if (S.sel===null) { toast('No image selected','err'); return; }
+  const e=S.images[S.sel];
+  if (!e.img) { toast('No canvas preview for this format — export skipped','warn'); return; }
+  await doExport(e,type);
+  await refreshOut();
+  toast('Exported: '+e.name,'ok');
+}
+
+async function exportAll(type) {
+  if (!S.images.length) { toast('No images','err'); return; }
+  const pfx='pp-'+type;
+  const prog=document.getElementById(pfx);
+  let done=0;
+  for (const e of S.images) {
+    if (e.img) await doExport(e,type);
+    else bLog('⊘ Skipped (no preview): '+e.name);
+    prog.style.width=(++done/S.images.length*100)+'%';
+  }
+  setTimeout(()=>prog.style.width='0',2200);
+  if (document.getElementById('pMfst').checked) dlManifest();
+  await refreshOut();
+  toast(`${done} image(s) exported`,'ok');
+}
+
+async function batchExport() {
+  if (!S.images.length) { toast('No images','err'); return; }
+  document.getElementById('blog').innerHTML='';
+  const prog=document.getElementById('pp-batch');
+  const type=(S.mode==='print')?'print':'soft';
+  let done=0;
+  for (const e of S.images) {
+    if (e.img) { await doExport(e,type); bLog('✓ '+e.name); }
+    else bLog('⊘ Skipped: '+e.name);
+    prog.style.width=(++done/S.images.length*100)+'%';
+  }
+  setTimeout(()=>prog.style.width='0',2200);
+  if (document.getElementById('bMfst').checked) dlManifest();
+  if (document.getElementById('bCsv').checked)  dlCSV();
+  if (document.getElementById('bPO').checked)   dlPrintOrder();
+  await refreshOut();
+  toast(`Batch done: ${S.images.length} file(s)`,'ok');
+}
+
+async function doExport(entry, type) {
+  const b=getBorders(entry);
+  let opts={borders:b, branded:true};
+
+  if (type==='print') {
+    const pv=document.getElementById('pPre').value;
+    if (PSZ[pv])       { opts.printW=PSZ[pv][0]; opts.printH=PSZ[pv][1]; }
+    else if (pv==='custom') { opts.printW=iv('pW'); opts.printH=iv('pH'); }
+    opts.printFit    =document.getElementById('pFit').value;
+    opts.borderInside=document.getElementById('pBIn').checked;
+    opts.format      =document.getElementById('pFmt').value;
+    opts.quality     =parseInt(document.getElementById('pQ').value)||100;
+  } else {
+    opts.maxW   =parseInt(document.getElementById('sW').value)||1920;
+    opts.maxH   =parseInt(document.getElementById('sH').value)||1080;
+    opts.format =document.getElementById('sFmt').value;
+    opts.quality=parseInt(document.getElementById('sQ').value)||88;
+    if (document.getElementById('wmOn').checked) {
+      const wt=document.getElementById('wmTxt').value.trim();
+      if (wt) opts.watermark=wt;
+    }
+  }
+
+  const canvas=buildCanvas(entry,opts);
+  if (!canvas) return;
+
+  const fmt=opts.format||'jpeg';
+  const blob=await c2b(canvas, fmt, opts.quality);
+  const base=entry.name.replace(/\.[^.]+$/,'');
+  const ext=fmt==='jpeg'?'jpg':fmt;
+  const fname=base+S.suffix+'.'+ext;
+
+  // Save to server output folder
+  try {
+    const du=await b2du(blob);
+    await fetch('/api/save',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({filename:fname,dataUrl:du})});
+  } catch {}
+
+  // Browser download
+  dlB(blob,fname);
+}
+
+// ── Canvas utils ──────────────────────────────────────────────────────────────
+function c2b(canvas,fmt,quality) {
+  return new Promise(res=>{
+    const mime=fmt==='png'?'image/png':fmt==='webp'?'image/webp':'image/jpeg';
+    canvas.toBlob(b=>res(b), mime, (quality||92)/100);
+  });
+}
+
+function b2du(blob) {
+  return new Promise((res,rej)=>{
+    const r=new FileReader();
+    r.onload=e=>res(e.target.result);
+    r.onerror=rej;
+    r.readAsDataURL(blob);
+  });
+}
+
+function dlB(blob,name) {
+  const u=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=u; a.download=name;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(u),1200);
+}
+
+// ── Backup / Restore ──────────────────────────────────────────────────────────
+function collectSettings() {
+  return {
+    _tool:'EvenBorders by Storitellah', _v:2, _date:new Date().toISOString(),
+    border:{
+      mode:S.mode, color:S.color,
+      size:document.getElementById('bSz').value,
+      unit:document.getElementById('bUnit').value,
+      cT:document.getElementById('cT').value, cR:document.getElementById('cR').value,
+      cB:document.getElementById('cB').value, cL:document.getElementById('cL').value,
+    },
+    brand:{
+      enabled:document.getElementById('brEn').checked,
+      name:document.getElementById('brNm').value,
+      project:document.getElementById('brPr').value,
+      website:document.getElementById('brWb').value,
+      copy:document.getElementById('brCp').value,
+      tc:document.getElementById('brTC').value,
+      fs:document.getElementById('brFS').value,
+      pos:document.getElementById('brPos').value,
+      pad:document.getElementById('brPd').value,
+      exif:document.getElementById('brEx').checked,
+      lPos:document.getElementById('lgPos').value,
+      lSz:document.getElementById('lgSz').value,
+    },
+    exp:{
+      suffix:S.suffix,
+      pFmt:document.getElementById('pFmt').value,
+      pQ:document.getElementById('pQ').value,
+      sW:document.getElementById('sW').value,
+      sH:document.getElementById('sH').value,
+      sFmt:document.getElementById('sFmt').value,
+      sQ:document.getElementById('sQ').value,
+    },
+    images: document.getElementById('bkMeta').checked
+      ? S.images.map(e=>({name:e.name, meta:e.meta, customDate:e.customDate, ovr:e.ovr}))
+      : undefined,
+  };
+}
+
+function dlBackup() {
+  const blob=new Blob([JSON.stringify(collectSettings(),null,2)],{type:'application/json'});
+  dlB(blob,'evenborders-backup-'+ts()+'.json');
+  toast('Backup downloaded','ok');
+}
+
+function trigRestore() { document.getElementById('restIn').click(); }
+
+function restoreBackup(input) {
+  const f=input.files[0]; if (!f) return;
+  const r=new FileReader();
+  r.onload=e=>{
+    try {
+      const d=JSON.parse(e.target.result);
+      if (!d._v) throw new Error('Not a valid backup');
+      applySettings(d); toast('Settings restored','ok');
+    } catch { toast('Invalid backup file','err'); }
+  };
+  r.readAsText(f); input.value='';
+}
+
+function applySettings(d) {
+  if (d.border) {
+    const b=d.border;
+    setMode(b.mode||'even');
+    if (b.color) { S.color=b.color; document.getElementById('bClr').value=b.color; document.getElementById('bHex').value=b.color; }
+    if (b.size)  { document.getElementById('bSz').value=b.size; document.getElementById('bRange').value=Math.min(b.size,400); document.getElementById('bRV').textContent=b.size; }
+    if (b.unit)  document.getElementById('bUnit').value=b.unit;
+    ['cT','cR','cB','cL'].forEach(k=>{ if (b[k]) document.getElementById(k).value=b[k]; });
+  }
+  if (d.brand) {
+    const br=d.brand;
+    document.getElementById('brEn').checked=!!br.enabled;
+    const map={name:'brNm',project:'brPr',website:'brWb',copy:'brCp',tc:'brTC',fs:'brFS',pos:'brPos',pad:'brPd',lPos:'lgPos',lSz:'lgSz'};
+    for (const [k,id] of Object.entries(map)) if (br[k]!==undefined) document.getElementById(id).value=br[k];
+    if (br.exif!==undefined) document.getElementById('brEx').checked=!!br.exif;
+  }
+  if (d.exp) {
+    const ex=d.exp;
+    if (ex.suffix) { S.suffix=ex.suffix; document.getElementById('sfxIn').value=ex.suffix; }
+    if (ex.pFmt)  document.getElementById('pFmt').value=ex.pFmt;
+    if (ex.pQ)    document.getElementById('pQ').value=ex.pQ;
+    if (ex.sW)    document.getElementById('sW').value=ex.sW;
+    if (ex.sH)    document.getElementById('sH').value=ex.sH;
+    if (ex.sFmt)  document.getElementById('sFmt').value=ex.sFmt;
+    if (ex.sQ)    document.getElementById('sQ').value=ex.sQ;
+  }
+  if (d.images) {
+    d.images.forEach(si=>{
+      const found=S.images.find(e=>e.name===si.name);
+      if (found) { Object.assign(found.meta, si.meta||{}); found.customDate=si.customDate||''; found.ovr=si.ovr||null; }
+    });
+    renderAll();
+  }
+  redraw();
+}
+
+// ── Manifests & reports ───────────────────────────────────────────────────────
+function dlManifest() {
+  const d={tool:'EvenBorders by Storitellah',generated:new Date().toISOString(),
+    settings:collectSettings(),
+    files:S.images.map(e=>({
+      name:e.name,
+      dimensions:e.img?`${e.img.naturalWidth}×${e.img.naturalHeight}`:'—',
+      exportName:e.name.replace(/\.[^.]+$/,'')+S.suffix,
+      meta:e.meta, customDate:e.customDate, ovr:e.ovr,
+    }))};
+  dlB(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}),'manifest-'+ts()+'.json');
+  toast('Manifest downloaded','ok');
+}
+
+function dlCSV() {
+  const hdr=['Filename','Width','Height','CaptureDate','Camera','Lens','GPS Lat','GPS Lon','ISO','Aperture','FocalLen','DPI','FileSize'];
+  const rows=[hdr,...S.images.map(e=>{
+    const m=e.meta||{};
+    return [e.name, e.img?e.img.naturalWidth:'', e.img?e.img.naturalHeight:'',
+      m.captureDate||e.customDate||'', [m.cameraMake,m.cameraModel].filter(Boolean).join(' '),
+      m.lensModel||'', m.gpsLatitude||'', m.gpsLongitude||'',
+      m.isoSpeed||'', m.aperture?'f/'+parseFloat(m.aperture).toFixed(1):'',
+      m.focalLength?m.focalLength+'mm':'', m.dpiResX||'',
+      m.fileSize?fmtB(m.fileSize):''];
+  })];
+  const csv=rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  dlB(new Blob([csv],{type:'text/csv'}),'metadata-'+ts()+'.csv');
+  toast('CSV downloaded','ok');
+}
+
+function dlPrintOrder() {
+  const pv=document.getElementById('pPre').value;
+  const psz=PSZ[pv]?`${pv} (${PSZ[pv][0]}×${PSZ[pv][1]}px @300dpi)`:'No fixed canvas — border only';
+  const lines=[
+    'PRINT ORDER SUMMARY','===================',
+    'Generated : '+new Date().toLocaleString(),
+    'Print size: '+psz,
+    'Border clr: '+S.color,
+    'Format    : '+document.getElementById('pFmt').value.toUpperCase(),
+    'Suffix    : '+S.suffix,'',
+    'FILES','─────',
+  ];
+  S.images.forEach((e,i)=>{
+    const m=e.meta||{};
+    lines.push(`${i+1}. ${e.name}`);
+    if (e.img) lines.push(`   Dimensions : ${e.img.naturalWidth} × ${e.img.naturalHeight} px`);
+    const d=m.captureDate||e.customDate;
+    if (d) lines.push(`   Capture date: ${d}`);
+    const cam=[m.cameraMake,m.cameraModel].filter(Boolean).join(' ');
+    if (cam) lines.push(`   Camera      : ${cam}`);
+    if (e.ovr) lines.push(`   Override    : size=${e.ovr.size}px color=${e.ovr.color}`);
+    lines.push('');
+  });
+  dlB(new Blob([lines.join('\n')],{type:'text/plain'}),'print-order-'+ts()+'.txt');
+  toast('Print order downloaded','ok');
+}
+
+// ── Output folder listing ──────────────────────────────────────────────────────
+async function refreshOut() {
+  try {
+    const r=await fetch('/api/outputs');
+    if (!r.ok) throw 0;
+    const d=await r.json();
+    const el=document.getElementById('outList');
+    if (!d.files.length) { el.innerHTML='<div class="emp">No output files yet</div>'; return; }
+    el.innerHTML=d.files.slice(-25).reverse().map(f=>`
+      <div style="display:flex;justify-content:space-between;font-size:11px;padding:3px 0;border-bottom:1px solid var(--bd)">
+        <a href="/output/${encodeURIComponent(f.name)}" title="${esc(f.name)}"
+           style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:165px">${esc(f.name)}</a>
+        <span style="color:var(--tx3);white-space:nowrap;padding-left:5px">${fmtB(f.size)}</span>
+      </div>`).join('');
+  } catch {
+    document.getElementById('outList').innerHTML='<div class="emp">Server offline</div>';
+  }
+}
+
+// ── Clear all ─────────────────────────────────────────────────────────────────
+function clearAll() {
+  if (!confirm('Clear all images and reset?')) return;
+  S.images=[]; S.sel=null;
+  renderAll(); clearCanvas();
+  document.getElementById('metaP').innerHTML='<div class="emp">Select an image to view metadata</div>';
+  document.getElementById('cdIn').value='';
+  document.getElementById('cdMsg').style.display='block';
+  document.getElementById('imgN').textContent='0';
+  fetch('/api/clear-uploads',{method:'POST'}).catch(()=>{});
+  toast('Cleared');
+}
+
+// ── Batch log ─────────────────────────────────────────────────────────────────
+function bLog(msg) {
+  const el=document.getElementById('blog');
+  el.innerHTML+=`<div>${esc(msg)}</div>`;
+  el.scrollTop=el.scrollHeight;
+}
+
+// ── Keyboard navigation ───────────────────────────────────────────────────────
+document.addEventListener('keydown', e=>{
+  if (['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)) return;
+  if (e.key==='ArrowRight'||e.key==='ArrowDown') {
+    if (S.images.length && S.sel!==null) selectImg(Math.min(S.sel+1, S.images.length-1));
+  } else if (e.key==='ArrowLeft'||e.key==='ArrowUp') {
+    if (S.images.length && S.sel!==null) selectImg(Math.max(S.sel-1, 0));
+  }
+});
+
+// ── Drop zone events ──────────────────────────────────────────────────────────
+const dz=document.getElementById('dz');
+dz.addEventListener('dragover', e=>{e.preventDefault(); dz.classList.add('over');});
+dz.addEventListener('dragleave',()=>dz.classList.remove('over'));
+dz.addEventListener('drop', e=>{
+  e.preventDefault(); dz.classList.remove('over');
+  handleFiles(e.dataTransfer.files);
+});
+dz.addEventListener('click',()=>document.getElementById('fi').click());
+
+// ── Utility ───────────────────────────────────────────────────────────────────
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function fmtB(b){ b=+b; if(b<1024) return b+' B'; if(b<1048576) return (b/1024).toFixed(1)+' KB'; return (b/1048576).toFixed(1)+' MB'; }
+function frac(s){ if(s>=1) return s.toFixed(1)+'s'; return '1/'+Math.round(1/s)+'s'; }
+function ts(){ return new Date().toISOString().slice(0,10); }
+
+let _tt;
+function toast(msg,type){
+  const el=document.getElementById('toast');
+  el.textContent=msg;
+  el.className='show'+(type?' '+type:'');
+  clearTimeout(_tt);
+  _tt=setTimeout(()=>el.className='',3400);
+}
+
+// ── Window resize ─────────────────────────────────────────────────────────────
+window.addEventListener('resize',()=>{ if(S.sel!==null) redraw(); });
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+(async()=>{
+  try { await fetch('/api/outputs'); refreshOut(); }
+  catch { toast('Server not detected — metadata & file-save unavailable. Browser export still works.','warn'); }
+})();
+</script>
+</body>
+</html>
