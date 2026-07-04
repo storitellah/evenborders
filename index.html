@@ -4,7 +4,31 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#171a1d">
-<meta name="description" content="Local-first photo border tool for photographers — even borders, branded borders, batch export. Zero uploads.">
+<meta name="description" content="EvenBorders by Storitellah — free local-first photo border tool for photographers. Add even, professional borders, branded borders with logo and text, batch process whole shoots, prepare prints (4x6 to A2 at 300 DPI) and export soft copies for Instagram, WhatsApp and web. Photos never leave your machine.">
+<link rel="canonical" href="https://evenborders.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://evenborders.pages.dev/">
+<meta property="og:title" content="EvenBorders by Storitellah — free photo border tool">
+<meta property="og:description" content="Add clean, even, professional borders to photos. Batch processing, print presets, branded borders. 100% local — photos never leave your machine.">
+<meta property="og:image" content="https://evenborders.pages.dev/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="EvenBorders by Storitellah — free photo border tool">
+<meta name="twitter:description" content="Even borders, branded borders, batch export, print packaging. Local-first: zero uploads, zero accounts.">
+<meta name="twitter:image" content="https://evenborders.pages.dev/icon-512.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "EvenBorders by Storitellah",
+  "url": "https://evenborders.pages.dev/",
+  "applicationCategory": "PhotographyApplication",
+  "operatingSystem": "Any (browser-based)",
+  "description": "Free local-first photo border tool for photographers. Even borders, branded borders, batch processing, print packaging (4x6 to A2 at 300 DPI) and soft-copy export. All processing happens on your machine — no uploads, no accounts.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "Storitellah", "url": "https://storitellah.com" },
+  "sameAs": ["https://ko-fi.com/kiberastories", "https://www.patreon.com/c/kiberastories"]
+}
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -184,18 +208,81 @@ button{cursor:pointer;font:inherit}input,select,textarea{font:inherit;color:var(
 /* ── Per-image override panel ── */
 #ovrPanel{background:var(--aclo);border:1px solid var(--ac);border-radius:var(--r);padding:9px 11px;margin-bottom:8px;display:none}
 #ovrPanel .ot{font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--ac);margin-bottom:7px;display:flex;align-items:center;justify-content:space-between}
+
+/* ── Bulk selection ── */
+.bi-chk{width:15px;height:15px;accent-color:var(--ac);cursor:pointer;flex-shrink:0}
+.selinfo{font-size:10px;color:var(--tx2)}
+
+/* ── Prominent export tabs ── */
+#ep{border-top:2px solid var(--ac)}
+.tabs{background:var(--s2)}
+.tab{padding:11px 18px;font-size:12px}
+.tab.active{background:var(--aclo)}
+
+/* ── Support links ── */
+.support-links{display:flex;gap:6px;align-items:center}
+.support-links a{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:4px 10px;border-radius:20px;border:1px solid var(--bd);color:var(--tx2);text-decoration:none;transition:all .13s;white-space:nowrap}
+.support-links a:hover{border-color:var(--ac);color:var(--ac);text-decoration:none}
+
+/* ── Centred, capped preview ── */
+#cw{max-height:52vh}
+#cw canvas{margin:auto}
+
+/* ── Responsive: tablets & phones ── */
+@media (max-width: 1080px){
+  #app{grid-template-columns:260px 1fr 240px}
+}
+@media (max-width: 900px){
+  html,body{overflow:auto;height:auto}
+  #hdr{height:auto;flex-wrap:wrap;gap:6px;padding:8px 12px;position:sticky;top:0}
+  .hide-sm{display:none!important}
+  #app{display:flex;flex-direction:column;height:auto;overflow:visible}
+  .panel{overflow:visible}
+  #pL{order:1;border-right:none;border-bottom:1px solid var(--bd)}
+  #pM{order:2;border-bottom:1px solid var(--bd)}
+  #pR{order:3;border-left:none}
+  #cw{min-height:280px;max-height:44vh;padding:12px}
+  #cbar{flex-wrap:wrap;justify-content:center}
+  .tb.active{grid-template-columns:1fr}
+  .tab{padding:10px 12px;font-size:11px;flex:1;text-align:center}
+  #blist{max-height:220px;overflow-y:auto}
+  .mg{grid-template-columns:repeat(4,1fr)}
+  input,select,button{font-size:14px} /* prevent iOS zoom-on-focus */
+  .fc input[type=text],.fc input[type=number],.fc select{padding:9px 10px}
+  .btn{padding:9px 14px}
+  .btn-sm{padding:6px 10px}
+}
 </style>
 </head>
 <body>
 
+<noscript>
+  <div style="padding:24px;max-width:720px;margin:0 auto;font-family:sans-serif">
+    <h1>EvenBorders by Storitellah — free photo border tool</h1>
+    <p>EvenBorders is a free, local-first photo border tool for photographers. Add clean, even,
+    professional borders to photos, create branded borders with your logo and text, batch process
+    entire shoots, prepare print-ready files (4×6 to A2 at 300 DPI) and export soft copies for
+    Instagram, WhatsApp, email and web portfolios. All processing happens in your browser using
+    the Canvas API — photos never leave your machine. No uploads, no accounts, no tracking.</p>
+    <p>This tool requires JavaScript to edit photos. Made by
+    <a href="https://storitellah.com">Storitellah</a> · Support the project on
+    <a href="https://ko-fi.com/kiberastories">Ko-fi</a> or
+    <a href="https://www.patreon.com/c/kiberastories">Patreon</a>.</p>
+  </div>
+</noscript>
+
 <div id="hdr">
   <div class="logo">
-    <div class="logo-name">EvenBorders <em>by</em> <a href="https://storitellah.com" target="_blank" rel="noopener">Storitellah</a></div>
+    <h1 class="logo-name" style="font-size:16px;margin:0">EvenBorders <em>by</em> <a href="https://storitellah.com" target="_blank" rel="noopener">Storitellah</a></h1>
     <span class="logo-pill">LOCAL</span>
   </div>
   <div class="hdr-r">
-    <span class="dot"></span>
-    <span style="font-size:11px;color:var(--tx2);margin-right:4px">All local · zero uploads</span>
+    <span class="support-links hide-sm">
+      <a href="https://ko-fi.com/kiberastories" target="_blank" rel="noopener" title="Support on Ko-fi">☕ Ko-fi</a>
+      <a href="https://www.patreon.com/c/kiberastories" target="_blank" rel="noopener" title="Support on Patreon">❤ Patreon</a>
+    </span>
+    <span class="dot hide-sm"></span>
+    <span class="hide-sm" style="font-size:11px;color:var(--tx2);margin-right:4px">All local · zero uploads</span>
     <button class="btn bp btn-sm" id="installBtn" style="display:none" onclick="installApp()">⬇ Install App</button>
     <button class="btn bg btn-sm" onclick="clearAll()">Clear All</button>
     <button class="btn bg btn-sm" onclick="dlBackup()">⬇ Backup</button>
@@ -230,8 +317,11 @@ button{cursor:pointer;font:inherit}input,select,textarea{font:inherit;color:var(
 
   <div class="sec" style="padding:0">
     <div class="sec-t" style="padding:11px 15px 7px;margin-bottom:0">
-      <span>Images <span class="badge" id="imgN">0</span></span>
-      <button class="btn bg btn-sm" onclick="applyToAll()">Apply to All</button>
+      <span>Images <span class="badge" id="imgN">0</span> <span class="selinfo" id="selN"></span></span>
+      <span style="display:flex;gap:4px">
+        <button class="btn bg btn-sm" onclick="setAllChecked(true)" title="Select all for export">All</button>
+        <button class="btn bg btn-sm" onclick="setAllChecked(false)" title="Deselect all">None</button>
+      </span>
     </div>
     <div id="blist"><div class="emp" style="padding:10px 15px">No images imported yet</div></div>
   </div>
@@ -415,6 +505,16 @@ button{cursor:pointer;font:inherit}input,select,textarea{font:inherit;color:var(
     </div>
   </div>
 
+  <!-- Support the project -->
+  <div class="sec">
+    <div class="sec-t">Support This Project</div>
+    <p style="font-size:11px;color:var(--tx2);margin-bottom:8px">EvenBorders is free and local-first. If it saves you time, consider supporting:</p>
+    <div class="support-links" style="flex-wrap:wrap">
+      <a href="https://ko-fi.com/kiberastories" target="_blank" rel="noopener">☕ Buy me a Ko-fi</a>
+      <a href="https://www.patreon.com/c/kiberastories" target="_blank" rel="noopener">❤ Join on Patreon</a>
+    </div>
+  </div>
+
 </div><!-- /pL -->
 
 <!-- ── MAIN PANEL ─────────────────────────────────────────── -->
@@ -489,7 +589,7 @@ button{cursor:pointer;font:inherit}input,select,textarea{font:inherit;color:var(
       </div>
       <div>
         <button class="btn bp btn-f" style="margin-bottom:7px" onclick="exportOne('print')">Export This Image</button>
-        <button class="btn bs btn-f" style="margin-bottom:7px" onclick="exportAll('print')">Export All as Print</button>
+        <button class="btn bs btn-f" style="margin-bottom:7px" onclick="exportAll('print')">Export Selected as Print</button>
         <div class="prog"><div class="pf" id="pp-print"></div></div>
       </div>
     </div>
@@ -542,7 +642,7 @@ button{cursor:pointer;font:inherit}input,select,textarea{font:inherit;color:var(
       </div>
       <div>
         <button class="btn bp btn-f" style="margin-bottom:7px" onclick="exportOne('soft')">Export This Image</button>
-        <button class="btn bs btn-f" style="margin-bottom:7px" onclick="exportAll('soft')">Export All Soft Copies</button>
+        <button class="btn bs btn-f" style="margin-bottom:7px" onclick="exportAll('soft')">Export Selected Soft Copies</button>
         <div class="prog"><div class="pf" id="pp-soft"></div></div>
       </div>
     </div>
@@ -574,7 +674,7 @@ button{cursor:pointer;font:inherit}input,select,textarea{font:inherit;color:var(
         </div>
       </div>
       <div>
-        <button class="btn bp btn-f" style="margin-bottom:7px" onclick="batchExport()">⚡ Batch Export All</button>
+        <button class="btn bp btn-f" style="margin-bottom:7px" onclick="batchExport()">⚡ Batch Export Selected</button>
         <button class="btn bg btn-f" style="margin-bottom:7px" onclick="applyToAll()">✓ Apply Settings to All</button>
         <div class="prog"><div class="pf" id="pp-batch"></div></div>
         <div class="log" id="blog"></div>
@@ -696,22 +796,24 @@ function handleFiles(files) {
   const arr = Array.from(files).filter(f => f.type.startsWith('image/') ||
     /\.(jpe?g|png|webp|gif|bmp|tiff?|heic?)$/i.test(f.name));
   if (!arr.length) { toast('No supported image files found','warn'); return; }
-  toast(`Loading ${arr.length} file(s)…`);
+  if (arr.length > 3) toast(`Importing ${arr.length} photos…`);
   (async () => {
-    for (const f of arr) await loadFile(f);
+    for (const f of arr) await loadFile(f);   // each photo renders as it lands
     renderAll();
     if (S.sel === null && S.images.length) selectImg(0);
-    else renderAll();
-    toast(`${arr.length} file(s) imported`, 'ok');
+    toast(`${arr.length} photo(s) imported`, 'ok');
   })();
 }
 
+// Fast import path: object URLs (no base64 copy of the file in memory),
+// small canvas-generated thumbnails for the lists, and metadata extraction
+// running in the background without blocking the import loop.
 function loadFile(file) {
   return new Promise(resolve => {
     const id    = 'i' + Date.now() + '_' + Math.random().toString(36).slice(2,7);
     const entry = { id, name: file.name, file,
-      dataUrl: null, img: null, meta: {}, customDate: '',
-      noPreview: null, ovr: null };  // ovr = {size,color} or null
+      dataUrl: null, thumb: null, img: null, meta: {}, customDate: '',
+      noPreview: null, ovr: null, checked: true };
 
     const isPreviewable = /\.(jpe?g|png|webp|gif|bmp)$/i.test(file.name) ||
       ['image/jpeg','image/png','image/webp','image/gif','image/bmp'].includes(file.type);
@@ -725,24 +827,42 @@ function loadFile(file) {
           ? 'TIFF format: preview not supported in this browser.\nMetadata extraction attempted.'
           : 'Format not previewable in browser.';
       S.images.push(entry);
-      uploadForMeta(entry, file, resolve);
+      renderAll();
+      uploadForMeta(entry, file);   // background — never blocks import
+      resolve();
       return;
     }
 
-    const reader = new FileReader();
-    reader.onload = e => {
-      entry.dataUrl = e.target.result;
-      const img = new Image();
-      img.onload  = () => { entry.img = img; S.images.push(entry); uploadForMeta(entry, file, resolve); };
-      img.onerror = () => { entry.noPreview = 'Decode failed.'; S.images.push(entry); uploadForMeta(entry, file, resolve); };
-      img.src = entry.dataUrl;
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      entry.img = img;
+      entry.dataUrl = url;
+      // 96px thumbnail keeps list/strip DOM light no matter the photo size
+      try {
+        const t  = document.createElement('canvas');
+        const sc = 96 / Math.max(img.naturalWidth, img.naturalHeight);
+        t.width  = Math.max(1, Math.round(img.naturalWidth  * sc));
+        t.height = Math.max(1, Math.round(img.naturalHeight * sc));
+        t.getContext('2d').drawImage(img, 0, 0, t.width, t.height);
+        entry.thumb = t.toDataURL('image/jpeg', 0.72);
+      } catch { entry.thumb = null; }
+      S.images.push(entry);
+      renderAll();                  // progressive: photo appears immediately
+      if (S.sel === null) selectImg(S.images.length - 1);
+      uploadForMeta(entry, file);   // background — never blocks import
+      resolve();
     };
-    reader.onerror = () => { entry.noPreview = 'File read error.'; S.images.push(entry); resolve(); };
-    reader.readAsDataURL(file);
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      entry.noPreview = 'Decode failed.';
+      S.images.push(entry); renderAll(); resolve();
+    };
+    img.src = url;
   });
 }
 
-async function uploadForMeta(entry, file, resolve) {
+async function uploadForMeta(entry, file) {
   try {
     const fd = new FormData();
     fd.append('file', file, file.name);
@@ -754,10 +874,11 @@ async function uploadForMeta(entry, file, resolve) {
       if (d.files && d.files[0]) {
         entry.uploadPath = d.files[0].uploadPath;
         Object.assign(entry.meta, d.files[0].meta || {});
+        // refresh the metadata panel if this image is currently selected
+        if (S.sel !== null && S.images[S.sel] === entry) renderMeta(entry);
       }
     }
   } catch { /* server offline — continue without meta */ }
-  resolve();
 }
 
 // ── Rendering ─────────────────────────────────────────────────────────────────
@@ -765,6 +886,26 @@ function renderAll() {
   renderList();
   renderStrip();
   document.getElementById('imgN').textContent = S.images.length;
+  updateSelCount();
+}
+
+function checkedImages() { return S.images.filter(e => e.checked); }
+
+function updateSelCount() {
+  const n = checkedImages().length;
+  document.getElementById('selN').textContent =
+    S.images.length ? `· ${n} selected for export` : '';
+}
+
+function toggleCheck(i, box) {
+  S.images[i].checked = box.checked;
+  updateSelCount();
+}
+
+function setAllChecked(v) {
+  S.images.forEach(e => e.checked = v);
+  renderList();
+  updateSelCount();
 }
 
 function renderList() {
@@ -775,7 +916,10 @@ function renderList() {
   }
   el.innerHTML = S.images.map((e,i) => `
     <div class="bi${i===S.sel?' sel':''}" onclick="selectImg(${i})">
-      <div class="bi-th">${e.img ? `<img src="${e.dataUrl}" alt="">` : '<span>📄</span>'}</div>
+      <input type="checkbox" class="bi-chk" ${e.checked?'checked':''}
+        onclick="event.stopPropagation()" onchange="toggleCheck(${i},this)"
+        title="Include in export">
+      <div class="bi-th">${(e.thumb||e.dataUrl) && e.img ? `<img src="${e.thumb||e.dataUrl}" alt="" loading="lazy">` : '<span>📄</span>'}</div>
       <div class="bi-inf">
         <div class="bi-nm">${esc(e.name)}${e.ovr?'<span class="bi-ovr">OVR</span>':''}</div>
         <div class="bi-dm">${e.img ? e.img.naturalWidth+'×'+e.img.naturalHeight : (e.noPreview?'No preview':'—')}</div>
@@ -790,7 +934,7 @@ function renderStrip() {
   if (!S.images.length) { s.innerHTML=''; s.appendChild(em); return; }
   s.innerHTML = S.images.map((e,i)=>`
     <div class="tn${i===S.sel?' sel':''}" onclick="selectImg(${i})" title="${esc(e.name)}">
-      ${e.img ? `<img src="${e.dataUrl}" alt="">` : '<div class="np">📄</div>'}
+      ${(e.thumb||e.dataUrl) && e.img ? `<img src="${e.thumb||e.dataUrl}" alt="" loading="lazy">` : '<div class="np">📄</div>'}
     </div>`).join('');
 }
 
@@ -802,7 +946,8 @@ function selectImg(i) {
 }
 
 function rmImg(i) {
-  S.images.splice(i,1);
+  const [gone] = S.images.splice(i,1);
+  if (gone && gone.dataUrl && gone.dataUrl.startsWith('blob:')) URL.revokeObjectURL(gone.dataUrl);
   S.sel = S.images.length ? Math.min(S.sel||0, S.images.length-1) : null;
   renderAll();
   if (S.sel !== null) selectImg(S.sel); else clearCanvas();
@@ -1336,38 +1481,39 @@ async function exportOne(type) {
 }
 
 async function exportAll(type) {
-  if (!S.images.length) { toast('No images','err'); return; }
-  const pfx='pp-'+type;
-  const prog=document.getElementById(pfx);
+  const list = checkedImages();
+  if (!list.length) { toast('No images selected — tick the checkboxes in the image list','err'); return; }
+  const prog=document.getElementById('pp-'+type);
   let done=0;
-  for (const e of S.images) {
+  for (const e of list) {
     if (e.img) await doExport(e,type);
     else bLog('⊘ Skipped (no preview): '+e.name);
-    prog.style.width=(++done/S.images.length*100)+'%';
+    prog.style.width=(++done/list.length*100)+'%';
   }
   setTimeout(()=>prog.style.width='0',2200);
   if (document.getElementById('pMfst').checked) dlManifest();
   await refreshOut();
-  toast(`${done} image(s) exported`,'ok');
+  toast(`${done} selected image(s) exported`,'ok');
 }
 
 async function batchExport() {
-  if (!S.images.length) { toast('No images','err'); return; }
+  const list = checkedImages();
+  if (!list.length) { toast('No images selected — tick the checkboxes in the image list','err'); return; }
   document.getElementById('blog').innerHTML='';
   const prog=document.getElementById('pp-batch');
   const type=(S.mode==='print')?'print':'soft';
   let done=0;
-  for (const e of S.images) {
+  for (const e of list) {
     if (e.img) { await doExport(e,type); bLog('✓ '+e.name); }
     else bLog('⊘ Skipped: '+e.name);
-    prog.style.width=(++done/S.images.length*100)+'%';
+    prog.style.width=(++done/list.length*100)+'%';
   }
   setTimeout(()=>prog.style.width='0',2200);
   if (document.getElementById('bMfst').checked) dlManifest();
   if (document.getElementById('bCsv').checked)  dlCSV();
   if (document.getElementById('bPO').checked)   dlPrintOrder();
   await refreshOut();
-  toast(`Batch done: ${S.images.length} file(s)`,'ok');
+  toast(`Batch done: ${done} selected file(s)`,'ok');
 }
 
 async function doExport(entry, type) {
@@ -1615,6 +1761,7 @@ async function refreshOut() {
 // ── Clear all ─────────────────────────────────────────────────────────────────
 function clearAll() {
   if (!confirm('Clear all images and reset?')) return;
+  S.images.forEach(e => { if (e.dataUrl && e.dataUrl.startsWith('blob:')) URL.revokeObjectURL(e.dataUrl); });
   S.images=[]; S.sel=null;
   renderAll(); clearCanvas();
   document.getElementById('metaP').innerHTML='<div class="emp">Select an image to view metadata</div>';

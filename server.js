@@ -29,6 +29,7 @@ function getMime(ext) {
     '.png':'image/png', '.webp':'image/webp', '.tiff':'image/tiff',
     '.tif':'image/tiff', '.heic':'image/heic', '.gif':'image/gif',
     '.svg':'image/svg+xml', '.txt':'text/plain', '.csv':'text/csv',
+    '.xml':'application/xml', '.webmanifest':'application/manifest+json',
   };
   return m[ext.toLowerCase()] || 'application/octet-stream';
 }
@@ -214,7 +215,7 @@ async function handleRequest(req, res) {
   }
 
   // ── GET static app-shell files (PWA) ─────────────────────────────────────────
-  const STATIC_FILES = ['/manifest.webmanifest', '/sw.js', '/icon-192.png', '/icon-512.png'];
+  const STATIC_FILES = ['/manifest.webmanifest', '/sw.js', '/icon-192.png', '/icon-512.png', '/robots.txt', '/sitemap.xml'];
   if (req.method === 'GET' && STATIC_FILES.includes(pathname)) {
     const fp = path.join(__dirname, pathname.slice(1));
     if (pathname === '/manifest.webmanifest' && fs.existsSync(fp)) {
