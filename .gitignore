@@ -12,3 +12,6 @@ uploads/
 # Editor
 .vscode/
 .idea/
+
+# Local dev tooling
+.claude/

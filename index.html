@@ -435,7 +435,7 @@ button{cursor:pointer;font:inherit}input,select,textarea{font:inherit;color:var(
     <div id="est">
       <div class="big">🖼</div>
       <p>Import photos to begin</p>
-      <small>Drag &amp; drop or click Import · Use ← → keys to navigate images</small>
+      <small>Drop photos anywhere in this window · ← → keys to switch images</small>
     </div>
     <canvas id="mc"></canvas>
   </div>
@@ -739,7 +739,9 @@ async function uploadForMeta(entry, file, resolve) {
     const fd = new FormData();
     fd.append('file', file, file.name);
     const r = await fetch('/api/upload', { method:'POST', body:fd });
-    if (r.ok) {
+    // Static hosts (e.g. Cloudflare Pages) have no /api — they may answer
+    // with HTML + 200 via SPA redirects. Only parse genuine JSON replies.
+    if (r.ok && (r.headers.get('content-type')||'').includes('json')) {
       const d = await r.json();
       if (d.files && d.files[0]) {
         entry.uploadPath = d.files[0].uploadPath;
@@ -1632,13 +1634,25 @@ document.addEventListener('keydown', e=>{
   }
 });
 
-// ── Drop zone events ──────────────────────────────────────────────────────────
+// ── Drag & drop — accepted ANYWHERE on the page ───────────────────────────────
+// Window-level guards are critical: without preventDefault on dragover/drop,
+// dropping a file outside the small dropzone makes the browser NAVIGATE AWAY
+// from the app and open the image file instead (losing the session).
 const dz=document.getElementById('dz');
-dz.addEventListener('dragover', e=>{e.preventDefault(); dz.classList.add('over');});
-dz.addEventListener('dragleave',()=>dz.classList.remove('over'));
-dz.addEventListener('drop', e=>{
-  e.preventDefault(); dz.classList.remove('over');
-  handleFiles(e.dataTransfer.files);
+let _dragDepth=0;
+window.addEventListener('dragover', e=>e.preventDefault());
+window.addEventListener('dragenter', e=>{
+  e.preventDefault(); _dragDepth++;
+  dz.classList.add('over');
+});
+window.addEventListener('dragleave', ()=>{
+  if (--_dragDepth<=0) { _dragDepth=0; dz.classList.remove('over'); }
+});
+window.addEventListener('drop', e=>{
+  e.preventDefault();
+  _dragDepth=0; dz.classList.remove('over');
+  if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length)
+    handleFiles(e.dataTransfer.files);
 });
 dz.addEventListener('click',()=>document.getElementById('fi').click());
 
