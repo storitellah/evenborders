@@ -213,6 +213,22 @@ async function handleRequest(req, res) {
     return;
   }
 
+  // ── GET static app-shell files (PWA) ─────────────────────────────────────────
+  const STATIC_FILES = ['/manifest.webmanifest', '/sw.js', '/icon-192.png', '/icon-512.png'];
+  if (req.method === 'GET' && STATIC_FILES.includes(pathname)) {
+    const fp = path.join(__dirname, pathname.slice(1));
+    if (pathname === '/manifest.webmanifest' && fs.existsSync(fp)) {
+      res.writeHead(200, {
+        'Content-Type':  'application/manifest+json',
+        'Cache-Control': 'no-cache',
+      });
+      fs.createReadStream(fp).pipe(res);
+    } else {
+      serveFile(res, fp);
+    }
+    return;
+  }
+
   // ── POST /api/upload ─────────────────────────────────────────────────────────
   // Accepts multipart/form-data with one or more "file" fields.
   if (req.method === 'POST' && pathname === '/api/upload') {

@@ -3,6 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171a1d">
+<meta name="description" content="Local-first photo border tool for photographers — even borders, branded borders, batch export. Zero uploads.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>EvenBorders by Storitellah</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -189,6 +196,7 @@ button{cursor:pointer;font:inherit}input,select,textarea{font:inherit;color:var(
   <div class="hdr-r">
     <span class="dot"></span>
     <span style="font-size:11px;color:var(--tx2);margin-right:4px">All local · zero uploads</span>
+    <button class="btn bp btn-sm" id="installBtn" style="display:none" onclick="installApp()">⬇ Install App</button>
     <button class="btn bg btn-sm" onclick="clearAll()">Clear All</button>
     <button class="btn bg btn-sm" onclick="dlBackup()">⬇ Backup</button>
     <button class="btn bg btn-sm" onclick="trigRestore()">↩ Restore</button>
@@ -1673,6 +1681,49 @@ function toast(msg,type){
 
 // ── Window resize ─────────────────────────────────────────────────────────────
 window.addEventListener('resize',()=>{ if(S.sel!==null) redraw(); });
+
+// ── Install as app (PWA) ──────────────────────────────────────────────────────
+let _installPrompt=null;
+
+window.addEventListener('beforeinstallprompt', e=>{
+  e.preventDefault();
+  _installPrompt=e;
+  document.getElementById('installBtn').style.display='inline-flex';
+});
+
+async function installApp() {
+  if (_installPrompt) {
+    _installPrompt.prompt();
+    const choice=await _installPrompt.userChoice;
+    if (choice.outcome==='accepted') toast('EvenBorders installed — check your Dock / app list','ok');
+    _installPrompt=null;
+    document.getElementById('installBtn').style.display='none';
+    return;
+  }
+  // No native prompt available (Safari / Firefox / already handled)
+  const isSafari=/^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+  toast(isSafari
+    ? 'In Safari: File menu → Add to Dock (macOS) or Share → Add to Home Screen (iOS)'
+    : 'Use your browser menu → “Install EvenBorders” / “Add to Home Screen”','warn');
+}
+
+window.addEventListener('appinstalled', ()=>{
+  toast('EvenBorders installed','ok');
+  document.getElementById('installBtn').style.display='none';
+});
+
+// Show the button (with fallback instructions) on browsers that never fire
+// beforeinstallprompt, unless we are already running as an installed app.
+if (!window.matchMedia('(display-mode: standalone)').matches && !navigator.standalone) {
+  setTimeout(()=>{
+    if (!_installPrompt) document.getElementById('installBtn').style.display='inline-flex';
+  }, 3000);
+}
+
+// Register service worker (needs HTTPS or localhost)
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(()=>{ /* http:// non-localhost — skip */ });
+}
 
 // ── Init ──────────────────────────────────────────────────────────────────────
 (async()=>{
